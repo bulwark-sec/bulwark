@@ -21,7 +21,7 @@ on:
       - "kali-*"
 
 env:
-  IMAGE: ghcr.io/zertannax/hellhound-kali
+  IMAGE: ghcr.io/bulwark-sec/bulwark-kali
 
 permissions:
   contents: read

@@ -24,7 +24,7 @@ from docker.models.containers import Container
 # Pinned, registry-hosted image so a fresh install auto-pulls instead of
 # running a local 2.2 GB `docker build`. Bump the tag when docker/Dockerfile.kali
 # changes and the publish-kali-image workflow pushes a new version.
-DEFAULT_IMAGE = "ghcr.io/zertannax/hellhound-kali:kali-2026.05"
+DEFAULT_IMAGE = "ghcr.io/bulwark-sec/bulwark-kali:kali-2026.05"
 DEFAULT_NETWORK = "ops-net"
 DEFAULT_MAX_OUTPUT_BYTES = 50_000  # ~12k tokens, safe for context
 

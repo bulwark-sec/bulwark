@@ -65,7 +65,7 @@ guard, against an authorized target. Three things on top of §1:
 
 ### 3.1 Get the Kali sandbox image
 
-The app uses `ghcr.io/zertannax/hellhound-kali:kali-2026.05` (~2.2 GB, 40+
+The app uses `ghcr.io/bulwark-sec/bulwark-kali:kali-2026.05` (~2.2 GB, 40+
 offensive tools). Docker uses a **local copy if present**, and only pulls when
 it's missing. Pick whichever fits you:
 
@@ -81,7 +81,7 @@ it's missing. Pick whichever fits you:
 - **Build it locally** (no registry):
   ```bash
   docker build -f docker/Dockerfile.kali \
-    -t ghcr.io/zertannax/hellhound-kali:kali-2026.05 docker/
+    -t ghcr.io/bulwark-sec/bulwark-kali:kali-2026.05 docker/
   ```
 
 Tag the local build with that exact name so the app finds it without a pull.
