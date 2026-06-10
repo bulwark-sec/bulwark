@@ -1,0 +1,62 @@
+# Dependabot — keep deps current, surface CVEs early.
+# https://docs.github.com/en/code-security/dependabot
+
+version: 2
+updates:
+
+  # Python deps via uv / pip
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Zurich"
+    open-pull-requests-limit: 5
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+      development-dependencies:
+        dependency-type: "development"
+    # Auto-merge security PRs only — feature updates still go through
+    # review. Requires branch protection + a PAT named
+    # `DEPENDABOT_AUTO_MERGE_TOKEN` with the `contents: write` scope.
+    # The .github/workflows/dependabot-auto-merge.yml workflow reads
+    # the label to decide.
+    labels:
+      - "dependencies"
+      - "automated"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "automated"
+
+  # The npm deps of the React frontend
+  - package-ecosystem: "npm"
+    directory: "/web/ui"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "automated"
+
+  # Docker base image (the Kali sandbox image)
+  - package-ecosystem: "docker"
+    directory: "/docker"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "automated"

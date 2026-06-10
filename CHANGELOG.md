@@ -1,8 +1,10 @@
 # Changelog
 
-All notable changes to BULWARK (`hellhound` package). Format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/).
+All notable changes to BULWARK. The CLI command is `bulwark`; the
+internal Python import package is `hellhound` (see AGENTS.md rule 8
+for why the package name diverges from the user-facing brand).
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and [Semantic Versioning](https://semver.org/).
 
 > **Status:** `v5.4.1-board-chain-parents` on `master`. Tauri-wrapped
 > desktop app is the default launch path; the FastAPI sidecar boots

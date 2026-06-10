@@ -1,13 +1,14 @@
 <p align="center"><img src="assets/brand/bulwark-intro.gif" alt="BULWARK — autonomous external pentest agent" width="820"></p>
 
-<p align="center"><sub><b>BULWARK</b> &nbsp;·&nbsp; <b>AUTONOMOUS OFFENSIVE-SECURITY AGENT</b> &nbsp;·&nbsp; <b>v5.25.0-review-ready</b> &nbsp;·&nbsp; <b>Apache-2.0</b></sub></p>
+<p align="center"><sub><b>BULWARK</b> &nbsp;·&nbsp; <b>AUTONOMOUS OFFENSIVE-SECURITY AGENT</b> &nbsp;·&nbsp; <b>v5.26.0</b> &nbsp;·&nbsp; <b>AGPL-3.0</b></sub></p>
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/status-v5.25.0--review--ready-0A0A0A?style=for-the-badge)](#-status)
+[![Status](https://img.shields.io/badge/status-v5.26.0--public--ready-0A0A0A?style=for-the-badge)](#-status)
+[![Release](https://img.shields.io/badge/release-v5.26.0-6B6E73?style=for-the-badge&logo=github)](../../releases/tag/v5.26.0)
 [![Tests](https://img.shields.io/badge/tests-1900%2B%20passing-0A0A0A?style=for-the-badge)](#-tests)
 [![Lint](https://img.shields.io/badge/mypy%20strict%20%C2%B7%20ruff-clean-2B2D31?style=for-the-badge&logo=python&logoColor=FFFFFF)](#-tests)
-[![License](https://img.shields.io/badge/license-Apache--2.0-6B6E73?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-6B6E73?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-C9CCD2?style=for-the-badge&logo=python&logoColor=0A0A0A)](https://www.python.org/)
 
 **A desktop app that runs an autonomous external penetration test against a
@@ -56,7 +57,7 @@ pages: set everything up on **Config**, follow the live timeline on
 
 ## 🏷 Status
 
-**v5.25.0 — review ready** (current). The product is a Tauri desktop app
+**v5.26.0 — first public release** (current). The product is a Tauri desktop app
 (plus a native Windows runtime/installer) + FastAPI sidecar wrapping the
 same hand-written ReAct loop the project has shipped since v0. The web UI
 received a full refonte from v5.0 onward — workspace tabs · dockable
@@ -74,7 +75,7 @@ every new engagement.
 
 ```mermaid
 timeline
-    title BULWARK · release line (v0 → v5.25.0-review-ready)
+    title BULWARK · release line (v0 → v5.26.0)
     section Engine foundation
     v0 core agent : ReAct loop · markdown vault · Scope/Cost/Egress guards · Kali sandbox
     v1 LLM power : multi-provider (Claude/Kimi/DeepSeek/GLM) · adaptive thinking
@@ -94,7 +95,7 @@ timeline
     B&W + Windows : institutional black-and-white restyle · native Windows runtime + installer
     evidence + plugins : validate_finding gate · vault body contracts · open-core plugin spec
     section Now
-    v5.25.0-review-ready : current · review ready
+    v5.26.0-public-ready : current · first public release on bulwark-sec
     next : CVE catalog expansion · Playwright browser · Nuclei depth
 ```
 
@@ -598,7 +599,7 @@ ruff clean, all green before tag):
 - ✅ **v4 (web app)** — FastAPI + React replaces the Textual TUI · ⌘K command palette · light/dark themes
 - ✅ **v5.0 → v5.4 (web + UI refonte)** — real BULWARK escutcheon mark · workspace tabs · dockable Inspector (⌘I) · whiteboard at `/board` (auto chains · severity · live · MD export)
 - ✅ **v5.5 → v5.25 (capability + platform)** — engine-step surface grown to **39 cascades** (SSRF/SSTI/XXE, JWT/OAuth/SAML, Kerberoast/ASREPRoast/ACL, recon/crawl/nuclei, external-intel); **external recon intel** (Shodan/Censys/SecurityTrails/VirusTotal); **encrypted Settings page**; new **`/graph` attack-surface route**; **Flow rebuilt** as a radial agent-activity graph; **institutional black-&-white restyle**; **native Windows runtime + installer**; **vault body-structure contracts**; the **evidence-discipline pass** (validate_finding gate)
-- ✅ **v5.25.0-review-ready** — current
+- ✅ **v5.26.0-public-ready** — current; first release on bulwark-sec/bulwark under the AGPL-3.0 license
 
 **Next sprints:**
 
@@ -634,7 +635,7 @@ This was the first time BULWARK retrieved an HTB flag autonomously without any o
 signing abuse → root. Validated the cross-engagement memory line: the
 lessons store auto-injected the prior chain on the first Host write.
 
-Subsequent work (through v5.25.0-review-ready) added the recon-intel
+Subsequent work (through v5.26.0) added the recon-intel
 layer, the attack-surface graph, the encrypted Settings flow, the
 institutional B&W restyle, and the native Windows runtime — the engine
 underneath these runs is unchanged.
@@ -760,7 +761,7 @@ HashiCorp pre-BSL.
 
 
 
-<p align="center"><sub><b>END · OF · BRIEFING</b> &nbsp;·&nbsp; <b>BULWARK/v5.25.0-review-ready</b> &nbsp;·&nbsp; <b>github.com/bulwark-sec/bulwark</b></sub></p>
+<p align="center"><sub><b>END · OF · BRIEFING</b> &nbsp;·&nbsp; <b>BULWARK/v5.26.0</b> &nbsp;·&nbsp; <b>github.com/bulwark-sec/bulwark</b></sub></p>
 
 
 <div align="center">

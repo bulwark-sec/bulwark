@@ -1,0 +1,42 @@
+# CODEOWNERS — auto-assign reviewers for each area of the codebase.
+#
+# The first matching rule wins. Lines starting with `#` are comments.
+# Owners are GitHub usernames. Add yourself to a line and uncomment it
+# if you want to be auto-assigned on PRs that touch that area.
+
+# Default: nobody (PRs need manual assignment until we add a team)
+/*                        @bulwark-sec/maintainers
+
+# The ReAct loop + tool dispatch
+/src/hellhound/agent/loop.py
+/src/hellhound/agent/dispatch/
+
+# The guards (Scope / Cost / Egress)
+# Any change here is a security change.
+/src/hellhound/guards/
+
+# The audit log + the encryption layer
+/src/hellhound/audit/
+/src/hellhound/crypto/
+
+# The engine-step cascades
+/src/hellhound/agent/engine_steps/
+
+# The web UI
+/web/ui/src/
+
+# The desktop shell
+/src-tauri/
+
+# The vault + evidence schema
+/src/hellhound/vault/
+
+# The installer + release scripts
+/scripts/install.sh
+/scripts/install.ps1
+/scripts/release.sh
+
+# License / public-release policy
+/LICENSE
+/NOTICE
+/AGENTS.md
