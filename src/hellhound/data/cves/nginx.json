@@ -1,0 +1,52 @@
+{
+  "component": "nginx",
+  "aliases": ["nginx", "openresty"],
+  "summary": "nginx — High-performance HTTP server and reverse proxy.",
+  "cves": [
+    {
+      "id": "CVE-2022-41741",
+      "severity": "high",
+      "summary": "ngx_http_mp4_module memory corruption — fix worker process crash or arbitrary memory disclosure when serving a malformed mp4 file with the mp4 module loaded.",
+      "affected_at_least": "1.0.7",
+      "affected_below": "1.23.2",
+      "fixed_in": "1.23.2",
+      "poc_pointer": "https://nginx.org/en/security_advisories.html"
+    },
+    {
+      "id": "CVE-2022-41742",
+      "severity": "high",
+      "summary": "ngx_http_mp4_module memory corruption companion to CVE-2022-41741. Crafted MP4 triggers worker crash via ngx_pcalloc.",
+      "affected_at_least": "1.0.7",
+      "affected_below": "1.23.2",
+      "fixed_in": "1.23.2",
+      "poc_pointer": "https://nginx.org/en/security_advisories.html"
+    },
+    {
+      "id": "CVE-2021-23017",
+      "severity": "high",
+      "summary": "Off-by-one heap write in resolver — attacker-controlled DNS responses can corrupt memory. Triggered when nginx is configured with `resolver` and an attacker can spoof DNS responses.",
+      "affected_at_least": "0.6.18",
+      "affected_below": "1.21.0",
+      "fixed_in": "1.21.0",
+      "poc_pointer": "https://www.openwall.com/lists/oss-security/2021/05/25/1"
+    },
+    {
+      "id": "CVE-2019-9511",
+      "severity": "high",
+      "summary": "HTTP/2 flooding — 'Data Dribble' attack causes memory exhaustion. One of the 8 HTTP/2 DoS family CVEs.",
+      "affected_at_least": "1.9.5",
+      "affected_below": "1.16.1",
+      "fixed_in": "1.16.1",
+      "poc_pointer": "https://kb.cert.org/vuls/id/605641/"
+    },
+    {
+      "id": "CVE-2017-7529",
+      "severity": "high",
+      "summary": "Integer overflow in Range filter — crafted Range header causes information disclosure of cache memory contents.",
+      "affected_at_least": "0.5.6",
+      "affected_below": "1.13.3",
+      "fixed_in": "1.13.3",
+      "poc_pointer": "https://blog.detectify.com/2017/08/10/nginx-cve-2017-7529/"
+    }
+  ]
+}

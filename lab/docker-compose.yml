@@ -1,0 +1,15 @@
+# Local, authorized practice target for a BULWARK review/demo run.
+# OWASP Juice Shop — a deliberately vulnerable web app — on http://localhost:3000.
+#
+#   cd lab && docker compose up -d      # start
+#   docker compose down                 # stop
+#
+# Point a new engagement at http://localhost:3000 with lab/scope.example.yaml.
+# This is intentionally vulnerable software: keep it bound to localhost only.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: bulwark-lab-juiceshop
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped

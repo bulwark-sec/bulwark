@@ -1,0 +1,50 @@
+{
+  "component": "drupal",
+  "aliases": ["drupal", "drupalgeddon"],
+  "summary": "Drupal core — the Drupalgeddon family (CVE-2014-3704 / 2018-7600 / 2018-7602) gave unauthenticated pre-auth RCE in vast numbers of public deployments.",
+  "cves": [
+    {
+      "id": "CVE-2018-7600",
+      "severity": "critical",
+      "summary": "Drupalgeddon2 — unauthenticated RCE via insufficient input validation on form properties starting with '#'. An attacker POSTs a form-key-prefixed payload to /user/register?element_parents=... and gains code execution.",
+      "affected_at_least": "7.0",
+      "affected_below": "7.58",
+      "fixed_in": "7.58",
+      "poc_pointer": "https://www.drupal.org/sa-core-2018-002",
+      "exploit_pointer": "44449",
+      "published_at": "2018-03-28"
+    },
+    {
+      "id": "CVE-2018-7602",
+      "severity": "critical",
+      "summary": "Drupalgeddon3 — a follow-up to Drupalgeddon2 that still gave RCE on patched-once installations via the same form-parents abuse pattern.",
+      "affected_at_least": "7.0",
+      "affected_below": "7.59",
+      "fixed_in": "7.59",
+      "poc_pointer": "https://www.drupal.org/sa-core-2018-004",
+      "exploit_pointer": "44557",
+      "published_at": "2018-04-25"
+    },
+    {
+      "id": "CVE-2019-6340",
+      "severity": "critical",
+      "summary": "Unauthenticated RCE via REST API + JSON:API + non-default modules — Drupal's deserialization of certain REST POST bodies allowed code execution.",
+      "affected_at_least": "8.5.0",
+      "affected_below": "8.6.10",
+      "fixed_in": "8.6.10",
+      "poc_pointer": "https://www.drupal.org/sa-core-2019-003",
+      "exploit_pointer": "46459",
+      "published_at": "2019-02-20"
+    },
+    {
+      "id": "CVE-2022-25275",
+      "severity": "high",
+      "summary": "S3FS Drupal module + Drupal Files API — arbitrary file write under the public files directory.",
+      "affected_at_least": "9.3.0",
+      "affected_below": "9.3.16",
+      "fixed_in": "9.3.16",
+      "poc_pointer": "https://www.drupal.org/sa-core-2022-013",
+      "published_at": "2022-07-20"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "component": "mongodb",
+  "aliases": ["mongodb", "mongo"],
+  "summary": "MongoDB — document database. Historical exposure has come from the unauthenticated default-port deployment pattern (CVE-2017-7494 wasn't MongoDB but the headline was 'mass MongoDB ransom') and from BSON parser bugs.",
+  "cves": [
+    {
+      "id": "CVE-2024-3329",
+      "severity": "moderate",
+      "summary": "Reading data without authorization on rare configurations — a sharded cluster with mixed mongos versions could route reads to nodes that bypass auth.",
+      "affected_at_least": "6.0.0",
+      "affected_below": "6.0.15",
+      "fixed_in": "6.0.15",
+      "poc_pointer": "https://www.mongodb.com/docs/manual/release-notes/6.0/",
+      "published_at": "2024-04-16"
+    },
+    {
+      "id": "CVE-2021-20329",
+      "severity": "moderate",
+      "summary": "JNDI deserialization in the Java driver — a crafted BSON document could trigger remote class loading. Mitigation: drop driver versions before 4.2.0.",
+      "affected_at_least": "3.0.0",
+      "affected_below": "4.2.0",
+      "fixed_in": "4.2.0",
+      "poc_pointer": "https://jira.mongodb.org/browse/JAVA-4017",
+      "published_at": "2021-06-04"
+    }
+  ]
+}

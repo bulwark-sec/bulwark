@@ -1,0 +1,34 @@
+{
+  "component": "pac4j",
+  "aliases": ["pac4j", "pac4j-jwt", "pac4j-core", "pac4j-oidc", "org.pac4j"],
+  "summary": "pac4j — Java security engine (JWT/JWE, OIDC, SAML). History of authentication-bypass (none-algorithm / JWE-wrapped PlainJWT) and Java-deserialization flaws.",
+  "cves": [
+    {
+      "id": "CVE-2026-29000",
+      "severity": "critical",
+      "summary": "pac4j-jwt JwtAuthenticator authentication bypass: a JWE-wrapped PlainJWT (inner alg=none) makes signature verification return null and be skipped entirely. An attacker who has the server's RSA public key (e.g. from the JWKS endpoint) can JWE-encrypt a PlainJWT with arbitrary sub/role claims and authenticate as any user, including admin. CVSS 10.0. Fixed in 4.5.9, 5.7.9, 6.3.3 (range below scoped to the 6.x line to avoid false positives on patched 4.x/5.x).",
+      "affected_at_least": "6.0.0",
+      "affected_below": "6.3.3",
+      "fixed_in": "6.3.3",
+      "poc_pointer": "https://github.com/advisories/GHSA-pm7g-w2cf-q238"
+    },
+    {
+      "id": "CVE-2023-25581",
+      "severity": "high",
+      "summary": "pac4j-core Java deserialization: externally-controlled values stored in UserProfile attributes are deserialized (the {#sb64} base64-prefixed path), which can lead to remote code execution in the worst case.",
+      "affected_at_least": null,
+      "affected_below": "4.0.0",
+      "fixed_in": "4.0.0",
+      "poc_pointer": "https://nvd.nist.gov/vuln/detail/CVE-2023-25581"
+    },
+    {
+      "id": "CVE-2021-44878",
+      "severity": "high",
+      "summary": "pac4j OIDC client accepts/validates unsigned ID tokens (alg=none) by default in some configurations, enabling a token-validation bypass with malformed alg=none tokens. Enforce allowed algorithms explicitly.",
+      "affected_at_least": null,
+      "affected_below": "5.1.0",
+      "fixed_in": "5.1.0",
+      "poc_pointer": "https://nvd.nist.gov/vuln/detail/CVE-2021-44878"
+    }
+  ]
+}

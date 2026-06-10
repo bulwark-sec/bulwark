@@ -1,0 +1,43 @@
+{
+  "component": "php",
+  "aliases": ["php", "php-fpm", "php-cli"],
+  "summary": "PHP language runtime.",
+  "cves": [
+    {
+      "id": "CVE-2024-4577",
+      "severity": "critical",
+      "summary": "Argument injection in PHP-CGI on Windows when configured with codepages that contain dash mappings — leads to RCE. Active exploitation in the wild observed mid-2024. Linux is unaffected by default but check codepage configs.",
+      "affected_at_least": "5.0.0",
+      "affected_below": "8.3.8",
+      "fixed_in": "8.3.8",
+      "poc_pointer": "https://devco.re/blog/2024/06/06/security-alert-cve-2024-4577-php-cgi-argument-injection-vulnerability-en/"
+    },
+    {
+      "id": "CVE-2022-31628",
+      "severity": "high",
+      "summary": "phar — uncontrolled long file path triggers infinite loop in directory walking. DoS attack against any service that processes user-supplied phar archives.",
+      "affected_at_least": "7.0.0",
+      "affected_below": "8.1.13",
+      "fixed_in": "8.1.13",
+      "poc_pointer": "https://bugs.php.net/bug.php?id=81720"
+    },
+    {
+      "id": "CVE-2022-31629",
+      "severity": "moderate",
+      "summary": "Network access in PharData — phar:// stream wrapper improperly handles URL-encoded paths, allowing SSRF in some configurations.",
+      "affected_at_least": "7.0.0",
+      "affected_below": "8.1.13",
+      "fixed_in": "8.1.13",
+      "poc_pointer": "https://bugs.php.net/bug.php?id=81727"
+    },
+    {
+      "id": "CVE-2024-1874",
+      "severity": "high",
+      "summary": "Command injection on Windows when proc_open's $command is an array with bypass=true. Allows RCE if userland code takes user input into proc_open.",
+      "affected_at_least": "8.0.0",
+      "affected_below": "8.3.4",
+      "fixed_in": "8.3.4",
+      "poc_pointer": "https://github.com/php/php-src/security/advisories/GHSA-wpj3-hf5j-x4v4"
+    }
+  ]
+}

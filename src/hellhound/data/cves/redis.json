@@ -1,0 +1,38 @@
+{
+  "component": "redis",
+  "aliases": ["redis", "redis-server"],
+  "summary": "Redis — in-memory key-value store. Most-exploited issues are Lua sandbox escapes, unauthenticated default-port exposure, and module-load RCE.",
+  "cves": [
+    {
+      "id": "CVE-2022-0543",
+      "severity": "critical",
+      "summary": "Lua sandbox escape — a debian/ubuntu-specific packaging issue exposed the package.loadlib function inside the Lua sandbox, allowing an authenticated client to load arbitrary native libraries (RCE).",
+      "affected_at_least": "2.2.0",
+      "affected_below": "6.2.7",
+      "fixed_in": "6.2.7",
+      "poc_pointer": "https://www.ubercomp.com/posts/2022-01-20_redis_on_debian_rce",
+      "exploit_pointer": "50749",
+      "published_at": "2022-02-18"
+    },
+    {
+      "id": "CVE-2023-28425",
+      "severity": "high",
+      "summary": "DoS via MSETNX command with a specific malformed argument — a single command can crash the server.",
+      "affected_at_least": "7.0.8",
+      "affected_below": "7.0.10",
+      "fixed_in": "7.0.10",
+      "poc_pointer": "https://github.com/redis/redis/security/advisories/GHSA-mvmm-4vq6-vw8c",
+      "published_at": "2023-03-20"
+    },
+    {
+      "id": "CVE-2021-32626",
+      "severity": "critical",
+      "summary": "Lua script in eval / evalsha can trigger heap corruption via specially-crafted bytecode, leading to RCE in the redis-server process.",
+      "affected_at_least": "2.6.0",
+      "affected_below": "6.2.6",
+      "fixed_in": "6.2.6",
+      "poc_pointer": "https://github.com/redis/redis/security/advisories/GHSA-p486-xggp-782c",
+      "published_at": "2021-10-04"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+# Pentest Report — {{ engagement.client }}
+
+**Date:** {{ engagement.date }}
+**Scope:** {{ (scope.domains + scope.ips) | join(", ") }}
+**Stealth profile:** {{ stealth_profile }}
+**Audit log final hash:** `{{ audit_hash }}`
+
+---
+
+## Executive Summary
+
+{{ exec_summary }}
+
+**At a glance:**
+- {{ hosts | length }} host{{ "s" if hosts | length != 1 else "" }} discovered
+- {{ services | length }} service{{ "s" if services | length != 1 else "" }} enumerated
+- {{ findings | length }} finding{{ "s" if findings | length != 1 else "" }} total
+  ({{ findings | selectattr("status", "equalto", "confirmed") | list | length }} confirmed,
+  {{ findings | selectattr("status", "equalto", "candidate") | list | length }} candidate,
+  {{ findings | selectattr("status", "equalto", "not_exploitable") | list | length }} not exploitable,
+  {{ findings | selectattr("status", "equalto", "false_positive") | list | length }} false positive)
+- {{ credentials | length }} credential{{ "s" if credentials | length != 1 else "" }} recovered
+
+---
+
+## Methodology
+
+This engagement was performed by BULWARK under signed authorization (see `scope.yaml § authorization`). Reconnaissance, vulnerability assessment, and authorized low-hanging exploitation were executed within the declared scope and the **{{ stealth_profile }}** stealth profile.
+
+All commands and their results were recorded in a hash-chained audit log. The final hash above permits independent verification — re-running `hellhound verify-audit <log-path>` against the audit file should reproduce this hash.
+
+---
+
+## Inventory
+
+### Hosts
+
+{% if hosts %}
+| Hostname | IP | Alive | Tech |
+|---|---|---|---|
+{% for h in hosts -%}
+| `{{ h.hostname }}` | {{ h.ip or "-" }} | {{ "unknown" if h.alive is none else ("yes" if h.alive else "no") }} | {{ h.tech_stack | join(", ") if h.tech_stack else "-" }} |
+{% endfor %}
+{% else %}
+*No hosts discovered.*
+{% endif %}
+
+### Services
+
+{% if services %}
+| Host:Port | Protocol | Service | Banner |
+|---|---|---|---|
+{% for s in services -%}
+| `{{ s.host }}:{{ s.port }}` | {{ s.protocol }} | {{ s.service }} | {{ (s.banner or "")[:80] }} |
+{% endfor %}
+{% else %}
+*No services enumerated.*
+{% endif %}
+
+---
+
+## Findings (sorted by CVSS desc)
+
+{% set actionable_enriched = enriched_findings | rejectattr("finding.status", "equalto", "false_positive") | list %}
+{% if actionable_enriched %}
+{% for entry in actionable_enriched | sort(attribute="finding.cvss", reverse=true) %}
+{% set f = entry.finding %}
+### {{ f.id }} — {{ f.title }} (CVSS {{ "%.1f"|format(f.cvss) }})
+
+- **Host:** `{{ f.host }}:{{ f.port }}`
+- **Status:** **{{ f.status }}**
+{% if f.cwe %}
+- **CWE:** [{{ f.cwe }}]({{ "https://cwe.mitre.org/data/definitions/" }}{{ f.cwe.split("-")[1] }}.html){% if entry.cwe_title %} — {{ entry.cwe_title }}{% endif %}
+{% endif %}
+{% if f.cvss_vector %}
+- **CVSS Vector:** `{{ f.cvss_vector }}`
+{% endif %}
+
+**Evidence:**
+
+{% if f.evidence %}
+{% for ev in f.evidence %}
+{% if ev.kind == "http_request" -%}
+- `{{ ev.method }} {{ ev.url }}`{% if ev.status %} → **{{ ev.status }}**{% endif %}
+{% if ev.excerpt %}
+
+    ```
+    {{ ev.excerpt | indent(4) }}
+    ```
+{% endif %}
+{% elif ev.kind == "command" -%}
+- `$ {{ ev.cmd }}`
+{% if ev.output_excerpt %}
+
+    ```
+    {{ ev.output_excerpt | indent(4) }}
+    ```
+{% endif %}
+{% elif ev.kind == "observation" -%}
+- {{ ev.text }}
+{% endif %}
+{% endfor %}
+{% else %}
+*(no evidence captured)*
+{% endif %}
+
+{% if f.exploitation_chain %}
+**Exploitation chain:**
+
+{% for step in f.exploitation_chain %}
+{{ step.step }}. **{{ step.description }}** (tool: `{{ step.tool }}`){% if step.evidence_ref is not none %}{% if step.evidence_ref is integer %} — see [evidence #{{ step.evidence_ref }}](#evidence-{{ step.evidence_ref }}){% else %} — see {{ step.evidence_ref }}{% endif %}{% endif %}
+{% endfor %}
+
+{% endif %}
+**Remediation:**
+
+{% if remediations.get(f.id) %}
+{{ remediations[f.id] }}
+{% elif entry.remediation_text %}
+{{ entry.remediation_text }}
+{% else %}
+See vendor guidance for the affected component.
+{% endif %}
+
+---
+
+{% endfor %}
+{% else %}
+*No actionable findings.*
+{% endif %}
+
+{% set dismissed = findings | selectattr("status", "equalto", "false_positive") | list %}
+{% if dismissed %}
+## Investigated and dismissed
+
+The following candidates were flagged by automated scanning but determined not to be exploitable:
+
+{% for f in dismissed -%}
+- **{{ f.id }}** — {{ f.title }} (CVSS {{ "%.1f"|format(f.cvss) }}) on `{{ f.host }}:{{ f.port }}`
+{% endfor %}
+
+---
+{% endif %}
+
+{% if credentials %}
+## Credentials discovered
+
+The following credentials were obtained during the engagement and should be rotated immediately:
+
+| Host | Service | Username | How obtained | Verified |
+|---|---|---|---|---|
+{% for c in credentials -%}
+| `{{ c.host }}` | {{ c.service }}{% if c.port %}:{{ c.port }}{% endif %} | `{{ c.username }}` | {{ c.source }} | {{ "yes" if c.verified else "no" }} |
+{% endfor %}
+
+> **Action required:** rotate every credential listed above before this report leaves the engagement context.
+
+---
+{% endif %}
+
+## Out-of-scope
+
+The following targets were explicitly excluded from this engagement and were never probed:
+{% if scope.excluded %}
+{% for ex in scope.excluded -%}
+- `{{ ex }}`
+{% endfor %}
+{% else %}
+*(none — entire scope was in-scope)*
+{% endif %}

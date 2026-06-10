@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# Cancel superseded runs on the same ref so a fresh push doesn't queue behind
+# a stale one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # Safety net: the job-level cap. A run normally takes ~15 min; this kills
+    # a runaway instead of letting it sit for the 6h GitHub default.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Node.js
+        # Required by the Hatch build hook (scripts/build_frontend.sh) used
+        # in the "Build wheel" step below.
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: uv sync --dev
+
+      # Mirrors the per-task workflow checklist in AGENTS.md: ruff, mypy,
+      # then the unit suite (integration tests need Docker — excluded).
+      - name: Ruff
+        run: uv run ruff check src/ tests/
+
+      - name: Mypy
+        run: uv run mypy src/hellhound/ tests/
+
+      - name: Pytest (unit)
+        run: uv run pytest -q -m "not integration"
+
+      - name: Frontend tests
+        working-directory: web/ui
+        run: |
+          npm ci
+          npm test
+
+      # Exercises the frontend build hook end to end: the wheel must come
+      # out containing hellhound/web/static/.
+      - name: Build wheel
+        run: uv build --wheel

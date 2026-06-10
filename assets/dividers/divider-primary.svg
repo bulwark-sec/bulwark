@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet" role="img" aria-label="">
+  <defs>
+    <linearGradient id="dpFade" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%"  stop-color="#0A0A0A" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#6B6E73" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#C9CCD2" stop-opacity="1"/>
+      <stop offset="85%" stop-color="#6B6E73" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dpRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#B30000"/>
+      <stop offset="100%" stop-color="#7A0000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hairlines extending out from center, fading at the edges -->
+  <line x1="0"    y1="20" x2="540"  y2="20" stroke="url(#dpFade)" stroke-width="1"/>
+  <line x1="660"  y1="20" x2="1200" y2="20" stroke="url(#dpFade)" stroke-width="1"/>
+
+  <!-- Outer faint guide marks -->
+  <circle cx="540" cy="20" r="2" fill="#6B6E73"/>
+  <circle cx="660" cy="20" r="2" fill="#6B6E73"/>
+
+  <!-- Central red diamond emblem -->
+  <polygon points="600,4 620,20 600,36 580,20" fill="url(#dpRed)"/>
+
+  <!-- Inner bone-white pip -->
+  <polygon points="600,12 612,20 600,28 588,20" fill="#0A0A0A"/>
+  <circle cx="600" cy="20" r="2.4" fill="#F5F2EC"/>
+</svg>

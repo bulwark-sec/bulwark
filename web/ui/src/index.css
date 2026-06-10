@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+/* Wire Tailwind's `dark:` variant to our explicit data-theme attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Typography — self-hosted Geist (imported in main.tsx). Override Tailwind's
+   font-sans / font-mono tokens so the whole UI and every `font-mono` data
+   label render in Geist, not the Windows OS fallback (Segoe UI / Consolas). */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'JetBrains Mono', monospace;
+}
+
+/* ============================================================
+   BULWARK webapp · Liquid Glass v2 — Institutional mono
+   --------------------------------------------------------------
+   macOS Sonoma+ "Liquid Glass" depth + v5.25 institutional B&W
+   restraint. The single accent is WHITE — used for active state,
+   focus rings, primary CTAs. No color, no purple, no gradient
+   mesh. The body field is monochrome (white halos, not purple)
+   so the dark UI stays B&W.
+
+   Key moves vs v5 institutional B&W:
+   - Background gets a vibrant WHITE/grey gradient mesh so the
+     glass surfaces actually have something to refract.
+   - Sidebar widens to 220px with visible labels (Linear density).
+   - All shell surfaces (sidebar, topbar, tabs, inspector) use
+     `backdrop-filter: blur(20px) saturate(180%)` — real glass.
+   - Content surfaces (cards, forms) keep an opaque B&W look so
+     text is always readable.
+   ============================================================ */
+
+
+/* ---------- design tokens ----------------------------------- */
+
+:root,
+:root[data-theme="dark"] {
+  --color-bg:       #0A0A0A;   /* app background */
+  --color-fg:       #FFFFFF;   /* primary text */
+  --color-muted:    rgba(255, 255, 255, 0.55);
+  --color-panel:    rgba(20, 20, 20, 0.55);  /* glass surface, dark */
+  --color-panel-2:  rgba(28, 28, 28, 0.70);  /* elevated glass */
+  --color-border:   rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* The ONE accent is white — reserved for CTA, active state, focus. */
+  --color-accent:   #FFFFFF;
+  --color-accent-2: rgba(255, 255, 255, 0.85);
+  --color-on-accent: #000000;
+
+  /* Accent glow (for focus rings, active nav) */
+  --color-accent-glow: rgba(255, 255, 255, 0.18);
+  --color-accent-soft: rgba(255, 255, 255, 0.10);
+
+  /* Status — data, not decoration. */
+  --color-success:  #22C55E;
+  --color-warning:  #E85D00;
+  --color-danger:   #CC0000;
+
+  /* Severity bands (data only, not decoration) */
+  --severity-critical: #CC0000;
+  --severity-high:     #E85D00;
+  --severity-medium:   #C89B00;
+  --severity-low:      #4A7A4A;
+  --severity-info:     #4A6A8A;
+  --severity-none:     rgba(255, 255, 255, 0.25);
+
+  /* Liquid Glass tokens */
+  --glass-blur:        blur(20px) saturate(180%);
+  --glass-blur-heavy:  blur(34px) saturate(185%);
+  --glass-blur-sm:     blur(8px) saturate(140%);
+  --glass-border:      1px solid rgba(255, 255, 255, 0.08);
+  --glass-border-strong: 1px solid rgba(255, 255, 255, 0.16);
+  --glass-top-lip:     inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+  --glass-top-lip-strong: inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
+
+  /* Sidebar dimensions */
+  --sidebar-width: 220px;
+  --topbar-height: 52px;
+  --tabs-height: 38px;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-bg:       #FAFAFA;
+  --color-fg:       #0A0A0A;
+  --color-muted:    rgba(10, 10, 10, 0.55);
+  --color-panel:    rgba(255, 255, 255, 0.62);
+  --color-panel-2:  rgba(255, 255, 255, 0.78);
+  --color-border:   rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.16);
+
+  --color-accent:   #0A0A0A;   /* black accent on a white surface */
+  --color-accent-2: rgba(10, 10, 10, 0.85);
+  --color-on-accent: #FFFFFF;
+  --color-accent-glow: rgba(10, 10, 10, 0.20);
+  --color-accent-soft: rgba(10, 10, 10, 0.08);
+
+  --color-success:  #1A7A3A;
+  --color-warning:  #B8480A;
+  --color-danger:   #B00000;
+
+  --severity-critical: #B00000;
+  --severity-high:     #C24E00;
+  --severity-medium:   #8A6A00;
+  --severity-low:      #3A6A3A;
+  --severity-info:     #3A5A7A;
+  --severity-none:     rgba(0, 0, 0, 0.30);
+
+  --glass-blur:        blur(20px) saturate(180%);
+  --glass-blur-heavy:  blur(34px) saturate(185%);
+  --glass-blur-sm:     blur(8px) saturate(140%);
+  --glass-border:      1px solid rgba(0, 0, 0, 0.08);
+  --glass-border-strong: 1px solid rgba(0, 0, 0, 0.16);
+  --glass-top-lip:     inset 0 1px 0 0 rgba(255, 255, 255, 0.55);
+  --glass-top-lip-strong: inset 0 1px 0 0 rgba(255, 255, 255, 0.70);
+
+  --sidebar-width: 220px;
+  --topbar-height: 52px;
+  --tabs-height: 38px;
+
+  color-scheme: light;
+}
+
+
+/* ---------- base -------------------------------------------- */
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  color: var(--color-fg);
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'ss01', 'cv01';
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+}
+html, body {
+  background: var(--color-bg);
+}
+#root {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  min-height: 100%;
+}
+
+/* Ambient light field — monochrome (white/grey) gradient mesh so the
+   glass surfaces have something luminous to refract. NO COLOR: the
+   dark UI stays institutional B&W. Inspired by macOS Sonoma wallpaper
+   with brightness turned all the way down. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    /* Primary: white halo top-left, very soft */
+    radial-gradient(60rem 42rem at 18% 6%, rgba(255, 255, 255, 0.10), transparent 58%),
+    /* Secondary: grey halo top-right */
+    radial-gradient(54rem 46rem at 88% 16%, rgba(255, 255, 255, 0.06), transparent 60%),
+    /* Accent: deeper grey bloom bottom-center */
+    radial-gradient(58rem 48rem at 52% 102%, rgba(255, 255, 255, 0.05), transparent 62%),
+    /* Cool midtone bottom-right (mono, just darker than bg) */
+    radial-gradient(46rem 38rem at 92% 92%, rgba(255, 255, 255, 0.04), transparent 65%);
+}
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(60rem 42rem at 18% 6%, rgba(0, 0, 0, 0.06), transparent 58%),
+    radial-gradient(54rem 46rem at 88% 16%, rgba(0, 0, 0, 0.04), transparent 60%),
+    radial-gradient(58rem 48rem at 52% 102%, rgba(0, 0, 0, 0.05), transparent 62%);
+}
+html, body { transition: background-color 180ms ease, color 180ms ease; }
+* { box-sizing: border-box; }
+
+/* Tight, precise headings. */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-fg);
+}
+h1 { font-size: 1.875rem; letter-spacing: -0.025em; font-weight: 700; }
+h2 { font-size: 1.375rem; letter-spacing: -0.022em; }
+h3 { font-size: 1.0625rem; }
+
+
+/* ---------- surface utility --------------------------------- */
+/* Plain surface: panel + hairline border + small radius. No glass,
+   no gradient, no glow — depth comes from the hairline + one subtle
+   shadow, nothing else. */
+
+.surface {
+  /* Liquid Glass: a faint top-down sheen layered over the translucent panel,
+     blurred so background light refracts through. */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 24%),
+    color-mix(in srgb, var(--color-panel) 28%, transparent);
+  backdrop-filter: blur(34px) saturate(185%);
+  -webkit-backdrop-filter: blur(34px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  /* Bright specular lip up top, dark lip at the bottom (glass thickness lit
+     from above), and a soft wide drop for float. */
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.28),
+    0 22px 50px -16px rgba(0, 0, 0, 0.65);
+}
+:root[data-theme="light"] .surface {
+  background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.70),
+    0 12px 30px -12px rgba(0, 0, 0, 0.18);
+}
+
+.surface-muted {
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.surface-hero {
+  background: color-mix(in srgb, var(--color-panel) 48%, transparent);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.10),
+    0 16px 44px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* "Live" surface — an active element. Emphasised by a stronger
+   hairline only (no colored ring, no glow). */
+.surface-live {
+  background: color-mix(in srgb, var(--color-panel) 52%, transparent);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 34px -10px rgba(0, 0, 0, 0.55);
+}
+
+
+/* ---------- glass action surfaces --------------------------- */
+/* Liquid-Glass dock for the bottom action bar — content scrolls UNDER it,
+   blurred, like a macOS toolbar. */
+.action-dock {
+  background: color-mix(in srgb, var(--color-bg) 55%, transparent);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+:root[data-theme="light"] .action-dock {
+  background: color-mix(in srgb, var(--color-bg) 62%, transparent);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Glass button (secondary CTA) — translucent pane + specular lip. */
+.btn-glass {
+  background: color-mix(in srgb, var(--color-panel) 38%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+.btn-glass:hover {
+  background: color-mix(in srgb, var(--color-panel) 58%, transparent);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+:root[data-theme="light"] .btn-glass {
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Primary CTA — solid accent that floats on a soft drop, with a glossy
+   top-down sheen. The float + sheen are what read as "Apple button". */
+.btn-primary-lux {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 50%),
+    var(--color-accent);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    0 10px 26px -8px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="light"] .btn-primary-lux {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- form controls ----------------------------------- */
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="%23999999" stroke-width="1.5" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+:root[data-theme="light"] select {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="%23666666" stroke-width="1.5" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>');
+}
+
+select option {
+  background-color: var(--color-panel);
+  color: var(--color-fg);
+}
+
+input[type=text], input[type=number], input[type=password], textarea, select {
+  background-color: var(--color-panel-2);
+  color: var(--color-fg);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+input[type=text]:focus, input[type=number]:focus, input[type=password]:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-border-strong);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-fg) 12%, transparent);
+}
+
+
+/* ---------- focus ring -------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+
+/* ---------- scrollbar (thin, neutral) ----------------------- */
+::-webkit-scrollbar         { width: 10px; height: 10px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+
+/* ---------- rendered markdown (.md) ------------------------- */
+.md { font-size: 13px; line-height: 1.65; color: var(--color-fg); }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md h1, .md h2, .md h3, .md h4 { margin: 1.4em 0 0.5em; line-height: 1.3; font-weight: 600; }
+.md h1 { font-size: 1.3rem; }
+.md h2 { font-size: 1.1rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--color-border); }
+.md h3 { font-size: 1rem; }
+.md h4 { font-size: 0.9rem; color: var(--color-muted); }
+.md p { margin: 0.7em 0; }
+.md ul, .md ol { margin: 0.7em 0; padding-left: 1.4em; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.25em 0; }
+.md li::marker { color: var(--color-muted); }
+.md a { color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--color-border-strong); }
+.md strong { font-weight: 600; color: var(--color-fg); }
+.md code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.md pre {
+  margin: 0.8em 0;
+  padding: 0.85em 1em;
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.md pre code { background: none; border: 0; padding: 0; font-size: 0.8rem; }
+.md blockquote {
+  margin: 0.8em 0;
+  padding-left: 0.9em;
+  border-left: 2px solid var(--color-border-strong);
+  color: var(--color-muted);
+}
+.md hr { margin: 1.2em 0; border: 0; border-top: 1px solid var(--color-border); }
+.md table { width: 100%; border-collapse: collapse; margin: 0.8em 0; font-size: 12px; }
+.md th, .md td { border: 1px solid var(--color-border); padding: 0.4em 0.6em; text-align: left; }
+.md th { background: var(--color-panel-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; color: var(--color-muted); }
+
+
+/* ---------- animation primitives (slim) --------------------- */
+/* Only motion that stays: a gentle fade-in on mount. */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.22s ease-out both; }
+
+/* Live mode — Board pulse for freshly-arrived findings + the small
+   "LIVE" dot. Monochrome: an opacity blink + a thin white ring, no
+   colored glow. */
+@keyframes board-node-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-fg) 50%, transparent); }
+  60%  { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-fg) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.board-node-pulse { animation: board-node-pulse 1.4s ease-out 1; }
+
+@keyframes board-live-dot {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+.board-live-dot { animation: board-live-dot 1.4s ease-in-out infinite; }
+
+/* Attack-graph (/graph) — authored edges flow so a live chain reads as
+   motion; nodes fade in on first paint. */
+@keyframes graph-flow {
+  to { stroke-dashoffset: -16; }
+}
+.graph-flow {
+  stroke-dasharray: 5 4;
+  animation: graph-flow 0.9s linear infinite;
+}
+@keyframes graph-node-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.graph-node-in { animation: graph-node-in 0.24s ease-out both; }
+
+/* Thin technical grid behind the graph canvas — structural, low-key. */
+.graph-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--color-border-strong) 50%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Backwards-compat shims — silent no-ops so legacy callers don't crash. */
+.animate-glow-pulse { /* removed */ }
+.text-glow          { /* removed */ }
+.glass, .glass-thin, .glass-strong {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+
+/* ---------- reduced motion ---------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- timeline virtualization (cheap, no windowing) ---------- */
+.cv-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 28px;
+}

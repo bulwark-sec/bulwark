@@ -1,0 +1,27 @@
+{
+  "component": "flask",
+  "aliases": ["flask", "python-flask"],
+  "summary": "Flask — Python micro-framework. Most production issues come from werkzeug (server) or jinja2 (template SSTI). Flask itself has had relatively few direct CVEs.",
+  "cves": [
+    {
+      "id": "CVE-2023-30861",
+      "severity": "high",
+      "summary": "Session-cookie misissuance when an application instance shares a backend with multiple Flask apps that have different secret keys — under specific cache configurations, a session cookie from one app can be replayed against another, leaking session data across tenants.",
+      "affected_at_least": "0.6",
+      "affected_below": "2.3.2",
+      "fixed_in": "2.3.2",
+      "poc_pointer": "https://github.com/pallets/flask/security/advisories/GHSA-m2qf-hxjv-5gpq",
+      "published_at": "2023-05-02"
+    },
+    {
+      "id": "CVE-2018-1000656",
+      "severity": "moderate",
+      "summary": "JSON-encoded responses with overly large input cause a DoS via excessive memory allocation. Triggered by sending crafted JSON bodies.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "0.12.3",
+      "fixed_in": "0.12.3",
+      "poc_pointer": "https://github.com/pallets/flask/pull/2691",
+      "published_at": "2018-08-20"
+    }
+  ]
+}

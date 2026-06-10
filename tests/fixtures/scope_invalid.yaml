@@ -1,0 +1,6 @@
+engagement:
+  client: acme
+scope:
+  domains:
+    - acme.com
+# missing authorization, egress, etc.

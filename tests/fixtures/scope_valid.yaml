@@ -1,0 +1,19 @@
+engagement:
+  client: acme
+  date: 2026-05-02
+authorization:
+  hash: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  signed_pdf: ./auth.pdf
+scope:
+  domains:
+    - acme.com
+    - "*.acme.com"
+  ips:
+    - 203.0.113.0/24
+  excluded:
+    - admin.acme.com
+egress:
+  provider: mullvad
+  expected_ip: 185.213.155.74
+budget_usd: 10.0
+stealth_profile: normal

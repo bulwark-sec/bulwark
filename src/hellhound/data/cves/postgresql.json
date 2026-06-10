@@ -1,0 +1,38 @@
+{
+  "component": "postgresql",
+  "aliases": ["postgresql", "postgres", "psql"],
+  "summary": "PostgreSQL — relational database. Modern hardening makes pre-auth RCE rare; most exploitable issues need an authenticated DB connection (e.g. superuser-only COPY FROM PROGRAM).",
+  "cves": [
+    {
+      "id": "CVE-2019-9193",
+      "severity": "high",
+      "summary": "COPY FROM PROGRAM lets a superuser execute arbitrary shell commands on the database host — by design, but routinely misused as a privilege-escalation path when a low-priv user is briefly elevated. Note: PostgreSQL disputes this as a CVE.",
+      "affected_at_least": "9.3",
+      "affected_below": "12.0",
+      "fixed_in": "12.0",
+      "poc_pointer": "https://www.postgresql.org/about/news/postgresql-not-vulnerable-to-cve-2019-9193-1882/",
+      "exploit_pointer": "exploit/multi/postgres/postgres_copy_from_program_cmd_exec",
+      "published_at": "2019-03-29"
+    },
+    {
+      "id": "CVE-2022-1552",
+      "severity": "high",
+      "summary": "Autovacuum, REINDEX and other maintenance operations execute index-expression code with elevated privileges, allowing a non-superuser to escalate to superuser via crafted indexes.",
+      "affected_at_least": "10.0",
+      "affected_below": "14.3",
+      "fixed_in": "14.3",
+      "poc_pointer": "https://www.postgresql.org/support/security/CVE-2022-1552/",
+      "published_at": "2022-05-12"
+    },
+    {
+      "id": "CVE-2023-5869",
+      "severity": "high",
+      "summary": "Integer overflow in array_set_slice() — authenticated database users can crash the backend (DoS) and in some configurations execute arbitrary memory writes.",
+      "affected_at_least": "11.0",
+      "affected_below": "16.1",
+      "fixed_in": "16.1",
+      "poc_pointer": "https://www.postgresql.org/support/security/CVE-2023-5869/",
+      "published_at": "2023-11-09"
+    }
+  ]
+}

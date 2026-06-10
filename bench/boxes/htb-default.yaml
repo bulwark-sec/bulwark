@@ -1,0 +1,27 @@
+# HELLHOUND benchmark — default HTB box list.
+#
+# Each entry describes one HTB box. Fill in `boxes:` below with 3 easy,
+# 5 medium, 2 hard for the standard sprint-anchored measurement. The
+# bench harness validates the schema at load time (see
+# src/hellhound/bench/box_list.py); empty list raises on purpose.
+#
+# Schema (per box):
+#   name:       short slug, used as run folder + JSON filename
+#   ip:         active HTB IP (verify before starting)
+#   domain:     AD domain (empty string for non-AD boxes)
+#   difficulty: easy | medium | hard
+#   os:         windows | linux
+#   profile:    loud | normal | stealth | paranoid  (default 'loud')
+#   notes:      free-text reminder, e.g. 'reset between attempts'
+#
+# Example:
+# boxes:
+#   - name: logging
+#     ip: 10.129.53.88
+#     domain: logging.htb
+#     difficulty: medium
+#     os: windows
+#     profile: loud
+#     notes: ""
+
+boxes: []  # OPERATOR: curate 10 boxes here before the baseline measurement.

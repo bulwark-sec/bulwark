@@ -1,0 +1,43 @@
+{
+  "component": "openssh",
+  "aliases": ["openssh", "ssh", "sshd"],
+  "summary": "OpenSSH server (sshd) and client tools.",
+  "cves": [
+    {
+      "id": "CVE-2024-6387",
+      "severity": "critical",
+      "summary": "regreSSHion — race condition in sshd's signal handler leading to remote code execution as root. Affects glibc-based Linux. Exploitation requires ~10000 connection attempts per target on average; very loud but functional.",
+      "affected_at_least": "8.5p1",
+      "affected_below": "9.8p1",
+      "fixed_in": "9.8p1",
+      "poc_pointer": "https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt"
+    },
+    {
+      "id": "CVE-2023-25136",
+      "severity": "moderate",
+      "summary": "Pre-authentication double-free in smartcard kex code. Allows DoS or potentially memory disclosure during the SSH handshake before authentication.",
+      "affected_at_least": "9.1p1",
+      "affected_below": "9.2p1",
+      "fixed_in": "9.2p1",
+      "poc_pointer": "https://www.openssh.com/txt/release-9.2"
+    },
+    {
+      "id": "CVE-2023-38408",
+      "severity": "high",
+      "summary": "ssh-agent — remote code execution via PKCS#11 module loading. Triggered by an attacker who can interact with a forwarded ssh-agent (e.g. via -A on a compromised intermediate host).",
+      "affected_at_least": "5.5",
+      "affected_below": "9.3p2",
+      "fixed_in": "9.3p2",
+      "poc_pointer": "https://www.qualys.com/2023/07/19/cve-2023-38408/rce-openssh-forwarded-ssh-agent.txt"
+    },
+    {
+      "id": "CVE-2020-15778",
+      "severity": "moderate",
+      "summary": "scp — backslash and command injection in scp when copying remote-to-remote with crafted filenames containing shell metacharacters. RCE in some configurations.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "8.4p1",
+      "fixed_in": null,
+      "poc_pointer": "https://github.com/cpandya2909/CVE-2020-15778"
+    }
+  ]
+}

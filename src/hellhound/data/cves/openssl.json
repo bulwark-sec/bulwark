@@ -1,0 +1,48 @@
+{
+  "component": "openssl",
+  "aliases": ["openssl", "libssl"],
+  "summary": "OpenSSL — TLS / cryptographic library. Heartbleed (CVE-2014-0160) is the canonical reference; modern advisories cluster around X.509 parsing, RSA implementation bugs, and protocol downgrade.",
+  "cves": [
+    {
+      "id": "CVE-2014-0160",
+      "severity": "high",
+      "summary": "Heartbleed — buffer over-read in the TLS heartbeat extension lets a remote attacker read up to 64KB of process memory per request. The leaked memory routinely contains private keys, session tokens, and plaintext credentials.",
+      "affected_at_least": "1.0.1",
+      "affected_below": "1.0.1g",
+      "fixed_in": "1.0.1g",
+      "poc_pointer": "https://www.openssl.org/news/secadv/20140407.txt",
+      "exploit_pointer": "32764",
+      "published_at": "2014-04-07"
+    },
+    {
+      "id": "CVE-2022-3786",
+      "severity": "high",
+      "summary": "X.509 email-address buffer overflow during certificate verification — a malicious cert with a crafted email field overflows by an attacker-controlled number of bytes. Originally feared as critical, downgraded to high after stack-protector mitigations were considered.",
+      "affected_at_least": "3.0.0",
+      "affected_below": "3.0.7",
+      "fixed_in": "3.0.7",
+      "poc_pointer": "https://www.openssl.org/news/secadv/20221101.txt",
+      "published_at": "2022-11-01"
+    },
+    {
+      "id": "CVE-2023-0286",
+      "severity": "high",
+      "summary": "Type confusion in X.400 address processing during X.509 GeneralName verification. Allows remote crash and may allow memory disclosure in some builds.",
+      "affected_at_least": "3.0.0",
+      "affected_below": "3.0.8",
+      "fixed_in": "3.0.8",
+      "poc_pointer": "https://www.openssl.org/news/secadv/20230207.txt",
+      "published_at": "2023-02-07"
+    },
+    {
+      "id": "CVE-2024-0727",
+      "severity": "moderate",
+      "summary": "PKCS12 decode crashes — malformed PKCS12 file with NULL fields triggers a NULL dereference. Fixed in 3.0.13 / 3.1.5.",
+      "affected_at_least": "3.0.0",
+      "affected_below": "3.0.13",
+      "fixed_in": "3.0.13",
+      "poc_pointer": "https://www.openssl.org/news/secadv/20240125.txt",
+      "published_at": "2024-01-26"
+    }
+  ]
+}

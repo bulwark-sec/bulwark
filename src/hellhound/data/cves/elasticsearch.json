@@ -1,0 +1,39 @@
+{
+  "component": "elasticsearch",
+  "aliases": ["elasticsearch", "elastic", "elastic-search"],
+  "summary": "Elasticsearch — distributed search engine. Historically vulnerable to scripting-engine RCEs (Groovy / dynamic scripting) and search-path traversal. Modern releases tightened the script sandbox significantly.",
+  "cves": [
+    {
+      "id": "CVE-2014-3120",
+      "severity": "critical",
+      "summary": "Unauthenticated RCE via the Groovy scripting engine — dynamic scripting was enabled by default in versions before 1.2.0. An attacker submits a search with a `script` parameter and executes arbitrary Java code.",
+      "affected_at_least": "1.0.0",
+      "affected_below": "1.2.0",
+      "fixed_in": "1.2.0",
+      "poc_pointer": "https://www.elastic.co/blog/elasticsearch-1-2-0-released",
+      "exploit_pointer": "33370",
+      "published_at": "2014-07-28"
+    },
+    {
+      "id": "CVE-2015-1427",
+      "severity": "critical",
+      "summary": "Groovy sandbox bypass — CVE-2014-3120's mitigation could be bypassed via reflection. Affects all Elasticsearch deployments still running 1.3.x.",
+      "affected_at_least": "1.3.0",
+      "affected_below": "1.3.8",
+      "fixed_in": "1.3.8",
+      "poc_pointer": "https://www.elastic.co/community/security/",
+      "exploit_pointer": "36337",
+      "published_at": "2015-02-19"
+    },
+    {
+      "id": "CVE-2021-22134",
+      "severity": "high",
+      "summary": "Stale Lucene query data exposed via DLS (document-level security) when documents are reindexed under modified DLS rules — privileged users can leak data from documents they should not access.",
+      "affected_at_least": "7.0.0",
+      "affected_below": "7.11.0",
+      "fixed_in": "7.11.0",
+      "poc_pointer": "https://discuss.elastic.co/t/elasticsearch-7-11-0-security-update-esa-2021-04/267909",
+      "published_at": "2021-02-10"
+    }
+  ]
+}

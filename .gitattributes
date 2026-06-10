@@ -1,0 +1,30 @@
+# Default: treat everything as text, normalize to LF in the repo and on
+# checkout. Without this, Windows clones with `core.autocrlf=true` (the
+# Git-for-Windows default) corrupt every file destined for a Linux container
+# — observed first on docker/iptables-egress.sh which Alpine's /bin/sh
+# refused to parse with CRLF endings.
+* text=auto eol=lf
+
+# Files that MUST stay LF regardless of platform — they are read by Linux
+# tools (sh, docker, k8s, jinja). CRLF in any of these breaks the build.
+*.sh           text eol=lf
+*.yml          text eol=lf
+*.yaml         text eol=lf
+*.j2           text eol=lf
+*.py           text eol=lf
+*.toml         text eol=lf
+Dockerfile*    text eol=lf
+.dockerignore  text eol=lf
+.gitignore     text eol=lf
+
+# Binary blobs — never let git touch them.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.tar    binary
+*.tar.gz binary
+*.tgz    binary

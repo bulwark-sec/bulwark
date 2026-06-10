@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <title>BULWARK</title>
+  <g fill="#7c44b8">
+    <path d="M 110 55 L 250 55 L 188 160 L 172 160 Z"/>
+    <rect x="172" y="160" width="16" height="40"/>
+    <path d="M 110 305 L 250 305 L 188 200 L 172 200 Z"/>
+  </g>
+</svg>

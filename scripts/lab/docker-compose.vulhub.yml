@@ -1,0 +1,41 @@
+# Local pentest practice lab. Spins up three deliberately-vulnerable web apps
+# on the host's loopback. Reset the whole lab between dev runs:
+#
+#     docker compose -f scripts/lab/docker-compose.vulhub.yml down -v
+#     docker compose -f scripts/lab/docker-compose.vulhub.yml up -d
+#
+# Then point HELLHOUND at it:
+#
+#     uv run hellhound run --scope scripts/lab/scope.lab.yaml --budget 2 \
+#       --user-message "recon 127.0.0.1, focus port 3000"
+#
+# Targets:
+#   :3000 — OWASP Juice Shop (modern SPA, OWASP Top 10)
+#   :8081 — DVWA (Damn Vulnerable Web Application — classic LAMP)
+#   :8082 — OWASP WebGoat (Java, lesson-driven)
+
+services:
+  juiceshop:
+    image: bkimminich/juice-shop:latest
+    container_name: hellhound-lab-juiceshop
+    ports: ["3000:3000"]
+    networks: [labnet]
+    restart: unless-stopped
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: hellhound-lab-dvwa
+    ports: ["8081:80"]
+    networks: [labnet]
+    restart: unless-stopped
+
+  webgoat:
+    image: webgoat/webgoat:latest
+    container_name: hellhound-lab-webgoat
+    ports: ["8082:8080"]
+    networks: [labnet]
+    restart: unless-stopped
+
+networks:
+  labnet:
+    driver: bridge

@@ -1,0 +1,37 @@
+{
+  "component": "python",
+  "aliases": ["python", "cpython"],
+  "summary": "CPython interpreter — most CVEs land in the standard library (urllib, http.server, tarfile) and the bundled OpenSSL. CPython itself rarely has interpreter-level memory issues.",
+  "cves": [
+    {
+      "id": "CVE-2023-24329",
+      "severity": "high",
+      "summary": "urllib.parse blocklist bypass via leading whitespace — an attacker-controlled URL with a leading blank could bypass scheme-based filters and be passed to dangerous functions.",
+      "affected_at_least": "3.6",
+      "affected_below": "3.11.4",
+      "fixed_in": "3.11.4",
+      "poc_pointer": "https://github.com/python/cpython/issues/102153",
+      "published_at": "2023-04-06"
+    },
+    {
+      "id": "CVE-2022-42969",
+      "severity": "high",
+      "summary": "py library (used by pytest) — ReDoS in py.path's SVN parser via attacker-controlled SVN repository contents. Affects any test suite that runs against untrusted repo data.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "1.11.0",
+      "fixed_in": "1.11.0",
+      "poc_pointer": "https://github.com/pytest-dev/py/issues/287",
+      "published_at": "2022-10-16"
+    },
+    {
+      "id": "CVE-2024-3219",
+      "severity": "moderate",
+      "summary": "Memory disclosure in ipaddress module under specific platform configurations — a crafted IP address string could leak uninitialized memory contents.",
+      "affected_at_least": "3.0",
+      "affected_below": "3.11.9",
+      "fixed_in": "3.11.9",
+      "poc_pointer": "https://github.com/python/cpython/issues/115748",
+      "published_at": "2024-04-09"
+    }
+  ]
+}

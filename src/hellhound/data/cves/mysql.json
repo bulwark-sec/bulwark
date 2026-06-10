@@ -1,0 +1,40 @@
+{
+  "component": "mysql",
+  "aliases": ["mysql", "mariadb"],
+  "summary": "MySQL / MariaDB — relational database. Modern hardening makes pre-auth RCE rare; canonical exploits sit around auth bypass and privilege escalation.",
+  "cves": [
+    {
+      "id": "CVE-2012-2122",
+      "severity": "high",
+      "summary": "Authentication bypass via memcmp return-value confusion — under specific glibc/cpu combinations, mysqld would accept any password for a known username with ~1-in-256 probability per attempt. A few hundred retries → guaranteed login as that user.",
+      "affected_at_least": "5.1.0",
+      "affected_below": "5.1.63",
+      "fixed_in": "5.1.63",
+      "poc_pointer": "https://seclists.org/oss-sec/2012/q2/493",
+      "exploit_pointer": "19092",
+      "published_at": "2012-06-09"
+    },
+    {
+      "id": "CVE-2016-6662",
+      "severity": "critical",
+      "summary": "MySQL config-file overwrite leading to RCE — a user with DBA privileges (or any user via SET GLOBAL general_log_file) can write to the my.cnf used at startup, then leverage the malicious config for code execution at next restart.",
+      "affected_at_least": "5.5.0",
+      "affected_below": "5.5.52",
+      "fixed_in": "5.5.52",
+      "poc_pointer": "https://legalhackers.com/advisories/MySQL-Exploit-Remote-Root-Code-Execution-Privesc-CVE-2016-6662.html",
+      "exploit_pointer": "40360",
+      "published_at": "2016-09-12"
+    },
+    {
+      "id": "CVE-2021-27928",
+      "severity": "high",
+      "summary": "MariaDB / Percona authenticated RCE via wsrep_provider variable — an authenticated user can set a malicious shared object as the wsrep provider and load it.",
+      "affected_at_least": "10.0.0",
+      "affected_below": "10.5.10",
+      "fixed_in": "10.5.10",
+      "poc_pointer": "https://jira.mariadb.org/browse/MDEV-25179",
+      "exploit_pointer": "49765",
+      "published_at": "2021-03-23"
+    }
+  ]
+}

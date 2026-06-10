@@ -1,0 +1,160 @@
+# HELLHOUND Kali sandbox image
+# The full offensive arsenal — anything HELLHOUND tools or playbooks can call.
+FROM kalilinux/kali-rolling:latest
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+
+# Install the offensive arsenal. Single RUN to keep layers tight.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        # Core utils
+        ca-certificates curl wget unzip jq bash coreutils iproute2 dnsutils libcap2-bin \
+        # Web / HTTP fuzz + scan
+        sqlmap hydra ffuf dirsearch gobuster whatweb wfuzz nikto \
+        # WordPress enumeration (plugins/themes/users + vuln-DB) — wpscan engine-step
+        wpscan \
+        # Network / port scan + reverse listener (BUG-005: ncat required by
+        # ReverseListener.start; netcat-openbsd as a fallback for `nc`)
+        nmap masscan ncat netcat-openbsd \
+        # VPN sidecar (engagement .ovpn → tun0 so the sandbox is a reachable
+        # peer on the target network — required for reverse-shell / NTLM /
+        # OOB callbacks; see sandbox/vpn_sidecar.py). Same image serves both
+        # the sandbox and the VPN sidecar role.
+        openvpn \
+        # SMB / AD enum (critical for Windows/AD targets)
+        smbclient samba-common-bin cifs-utils \
+        enum4linux crackmapexec impacket-scripts \
+        evil-winrm responder \
+        # LDAP
+        ldap-utils \
+        # SNMP
+        snmp snmpcheck onesixtyone \
+        # Crack
+        john hashcat \
+        # Exploit DB (provides searchsploit)
+        exploitdb \
+    && rm -rf /var/lib/apt/lists/*
+
+# CRITICAL FIX (BUG-003) — nmap ships with file capabilities
+# (cap_net_bind_service,cap_net_admin,cap_net_raw=eip) that the kernel refuses
+# to honor when the container runs with `no-new-privileges`. The exec() of
+# /usr/lib/nmap/nmap fails with EPERM, the wrapper at /usr/bin/nmap surfaces
+# exit code 126, and the agent gets ZERO scan output.
+#
+# Strip the caps so the binary runs as a plain user — nmap auto-falls-back
+# to TCP connect scan (-sT) which doesn't need raw sockets. Combined with
+# -Pn (already in stealth/catalog.py) this gives full functional coverage
+# minus SYN scan and ICMP host discovery, which we don't need anyway.
+RUN setcap -r /usr/lib/nmap/nmap || true
+
+# kerbrute — Go binary, no apt package. AD username enumeration via Kerberos
+# pre-auth. Used by the agent on AD targets to discover valid users without
+# password attempts (no lockouts).
+RUN set -eux; \
+    arch="$(dpkg --print-architecture)"; \
+    case "$arch" in amd64) KB=kerbrute_linux_amd64 ;; arm64) KB=kerbrute_linux_arm64 ;; *) echo "unsupported $arch"; exit 1 ;; esac; \
+    curl -sSL "https://github.com/ropnop/kerbrute/releases/latest/download/${KB}" -o /usr/local/bin/kerbrute; \
+    chmod +x /usr/local/bin/kerbrute
+
+# NOTE: rustscan download deferred. The GitHub release asset naming
+# (rustscan_X.Y.Z_x86_64.deb vs _amd64.deb) is unstable across versions,
+# and the .deb sometimes ships with a packaging bug that breaks dpkg.
+# masscan (already installed via apt) covers the same fast-scan use case
+# (>100k pps) without the install fragility. Revisit when rustscan
+# stabilises a single asset naming convention.
+
+# Go-based tools from ProjectDiscovery (subfinder, httpx, nuclei, naabu, katana).
+# Install via static binaries to keep image lean.
+RUN set -eux; \
+    arch="$(dpkg --print-architecture)"; \
+    case "$arch" in amd64) PD_ARCH=amd64 ;; arm64) PD_ARCH=arm64 ;; *) echo "unsupported $arch"; exit 1 ;; esac; \
+    for tool in subfinder httpx nuclei naabu katana; do \
+        version=$(curl -sSL "https://api.github.com/repos/projectdiscovery/${tool}/releases/latest" | jq -r .tag_name | sed 's/^v//'); \
+        url="https://github.com/projectdiscovery/${tool}/releases/download/v${version}/${tool}_${version}_linux_${PD_ARCH}.zip"; \
+        curl -sSL "$url" -o /tmp/t.zip; \
+        unzip -o /tmp/t.zip -d /usr/local/bin/ "${tool}"; \
+        chmod +x /usr/local/bin/${tool}; \
+        rm /tmp/t.zip; \
+    done
+# NOTE: don't purge `unzip` here — it's a transitive dep of ruby-zip
+# (→ ruby-winrm-fs → evil-winrm). `apt-get purge unzip` cascades and
+# removes evil-winrm with no warning. The ~200KB saved isn't worth it.
+
+# NOTE: curl-impersonate (stealth profile TLS fingerprint) deferred to V1.
+# The latest/download redirect does not work for this project (asset names
+# contain the version, e.g. curl-impersonate-v0.6.1.linux-x86_64.tar.gz).
+# V1 should query the GitHub API for the latest tag, then construct the
+# versioned URL — same pattern as the projectdiscovery loop above.
+# For V0 smoke testing the system uses tool-default UA which is loud but
+# functional; stealth profile cmd resolution will fail loudly at runtime
+# until this is fixed.
+
+# AD attack tooling — certipy-ad (ESC1-11 cert template abuse),
+# netexec (modern crackmapexec successor with reliable --rid-brute), bloodyAD
+# (ACL/LDAP write abuse). Installed via pipx into isolated venvs to avoid
+# conflicts with Kali's dpkg-managed Python packages (impacket etc).
+# pipx ensures binaries land in /root/.local/bin which we add to PATH globally.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3-pip pipx git \
+    && rm -rf /var/lib/apt/lists/* \
+    && PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install certipy-ad \
+    && PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install bloodyAD \
+    && PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install \
+        git+https://github.com/Pennyw0rth/NetExec.git
+
+# v5.8 — Playwright + Chromium sidecar for the `browser` agent tool.
+# Adds ~250-300MB; only loaded once per build, persistent across runs.
+# The controller.js entry point is invoked as
+#   node /opt/bulwark-browser/controller.js < /tmp/.../cmd.json
+# from Python (see src/hellhound/agent/tools.py:_dispatch_browser).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        nodejs npm \
+        libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 \
+        libcups2 libdrm2 libxcomposite1 libxdamage1 \
+        libxfixes3 libxrandr2 libgbm1 libxkbcommon0 \
+        libasound2t64 libatspi2.0-0 libxshmfence1 \
+        fonts-liberation \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/bulwark-browser
+COPY browser/package.json /opt/bulwark-browser/package.json
+COPY browser/controller.js /opt/bulwark-browser/controller.js
+# Note: `playwright install --with-deps` resolves Ubuntu package names
+# (libasound2, ttf-unifont, ttf-ubuntu-font-family) that don't exist in
+# Kali under those names. We install the equivalent runtime libs above
+# via Kali's package names (libasound2t64, fonts-liberation) and then
+# pull the Chromium binary without --with-deps.
+#
+# PLAYWRIGHT_BROWSERS_PATH pins the browser to a SHARED location: the install
+# runs as root at build time, but the sandbox runs as `hellhound` at runtime,
+# so the default per-user cache (/root/.cache vs /home/hellhound/.cache) left
+# Chromium unfindable and every browser op failed with "Executable doesn't
+# exist". The env persists into the running container; chmod a+rX lets the
+# hellhound user read + execute it. (Surfaced by a real Juice Shop run.)
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+RUN cd /opt/bulwark-browser \
+    && npm install --omit=dev --no-fund --no-audit \
+    && npx --yes playwright install chromium \
+    && chmod -R a+rX /opt/ms-playwright \
+    && chmod +x /opt/bulwark-browser/controller.js
+
+# Non-root user; sandbox will run as `hellhound`.
+RUN useradd -m -s /bin/bash hellhound \
+    && chown -R hellhound:hellhound /home/hellhound \
+    && mkdir -p /tmp/hellhound/browser \
+    && chown -R hellhound:hellhound /tmp/hellhound/browser
+
+# Pre-fetch nuclei templates so first run does not need internet for templates.
+# Pre-create app config dirs so tools' first-run setup doesn't try to write to
+# the read-only rootfs at engagement time. crackmapexec needs ~/.cme; nuclei
+# uses ~/.config/nuclei (already populated by -update-templates).
+USER hellhound
+RUN nuclei -update-templates -silent || true; \
+    mkdir -p /home/hellhound/.john /home/hellhound/.hashcat; \
+    # Trigger crackmapexec first-run setup so .cme/{logs,workspaces,modules,protocols}
+    # persist in the image. The agent's runtime sandbox is read_only=True; without
+    # this, every cme invocation crashes with EROFS trying to mkdir its config tree.
+    crackmapexec smb --help >/dev/null 2>&1 || true
+
+USER root
+WORKDIR /tmp
+CMD ["/bin/bash"]

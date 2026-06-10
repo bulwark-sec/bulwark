@@ -1,0 +1,52 @@
+{
+  "component": "apache-httpd",
+  "aliases": ["apache", "httpd", "apache-httpd", "apache2"],
+  "summary": "Apache HTTP Server (httpd).",
+  "cves": [
+    {
+      "id": "CVE-2021-41773",
+      "severity": "critical",
+      "summary": "Path traversal and file disclosure — a flaw in normalize_path allows accessing files outside of document root via crafted URLs (e.g. '/cgi-bin/.%2e/../../../etc/passwd'). When mod_cgi is enabled, this can escalate to RCE.",
+      "affected_at_least": "2.4.49",
+      "affected_below": "2.4.50",
+      "fixed_in": "2.4.50",
+      "poc_pointer": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2021-41773"
+    },
+    {
+      "id": "CVE-2021-42013",
+      "severity": "critical",
+      "summary": "Path traversal escalation of CVE-2021-41773 — the 2.4.50 fix was incomplete. Same payload structure with double-encoded '%%32%65' bypasses. RCE via mod_cgi.",
+      "affected_at_least": "2.4.49",
+      "affected_below": "2.4.51",
+      "fixed_in": "2.4.51",
+      "poc_pointer": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2021-42013"
+    },
+    {
+      "id": "CVE-2022-31813",
+      "severity": "moderate",
+      "summary": "mod_proxy fails to send X-Forwarded-* headers under specific conditions — defeats authentication based on client IP for backends that trust those headers.",
+      "affected_at_least": "2.4.0",
+      "affected_below": "2.4.54",
+      "fixed_in": "2.4.54",
+      "poc_pointer": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2022-31813"
+    },
+    {
+      "id": "CVE-2024-38473",
+      "severity": "high",
+      "summary": "mod_proxy encoding issue — attacker can manipulate request URI passed to backend via crafted query string, potentially bypassing access controls.",
+      "affected_at_least": "2.4.0",
+      "affected_below": "2.4.60",
+      "fixed_in": "2.4.60",
+      "poc_pointer": "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2024-38473"
+    },
+    {
+      "id": "CVE-2017-5638",
+      "severity": "critical",
+      "summary": "Apache Struts (often deployed behind httpd) RCE via OGNL injection in Content-Type header. Powered the 2017 Equifax breach. Verify Struts version separately.",
+      "affected_at_least": "2.0.0",
+      "affected_below": "2.3.32",
+      "fixed_in": "2.3.32",
+      "poc_pointer": "https://cwiki.apache.org/confluence/display/WW/S2-045"
+    }
+  ]
+}

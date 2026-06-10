@@ -1,0 +1,49 @@
+{
+  "component": "rails",
+  "aliases": ["rails", "ruby-on-rails", "ror"],
+  "summary": "Ruby on Rails — full-stack framework. The 2013 mass-assignment + YAML deserialization wave (CVE-2013-0156) is canonical; modern issues center on ActiveStorage and ActionPack.",
+  "cves": [
+    {
+      "id": "CVE-2013-0156",
+      "severity": "critical",
+      "summary": "Unauthenticated RCE via YAML deserialization in XML parameter parsing. Affected every internet-facing Rails app at the time of disclosure.",
+      "affected_at_least": "2.3.0",
+      "affected_below": "3.2.11",
+      "fixed_in": "3.2.11",
+      "poc_pointer": "https://groups.google.com/g/rubyonrails-security/c/61bkgvnSGTQ",
+      "exploit_pointer": "24019",
+      "published_at": "2013-01-08"
+    },
+    {
+      "id": "CVE-2019-5418",
+      "severity": "high",
+      "summary": "File content disclosure via Accept header — a crafted Accept header on a render :file action lets an attacker read arbitrary files from the server.",
+      "affected_at_least": "5.2.0",
+      "affected_below": "5.2.2.1",
+      "fixed_in": "5.2.2.1",
+      "poc_pointer": "https://groups.google.com/g/rubyonrails-security/c/pFRKI96Sm8Q",
+      "exploit_pointer": "46585",
+      "published_at": "2019-03-22"
+    },
+    {
+      "id": "CVE-2022-32224",
+      "severity": "high",
+      "summary": "Possible RCE escalation via Marshal.load on encrypted ActiveRecord serialization — when the YAML deserialization is used as the active record coder.",
+      "affected_at_least": "5.2.0",
+      "affected_below": "5.2.8.1",
+      "fixed_in": "5.2.8.1",
+      "poc_pointer": "https://discuss.rubyonrails.org/t/cve-2022-32224-possible-rce-escalation-bug-with-serialized-columns-in-active-record/81017",
+      "published_at": "2022-07-12"
+    },
+    {
+      "id": "CVE-2023-22796",
+      "severity": "moderate",
+      "summary": "Regular expression denial of service in ActiveSupport's String#underscore and inflector methods — crafted CamelCase strings trigger super-linear regex evaluation.",
+      "affected_at_least": "6.0.0",
+      "affected_below": "6.0.6.1",
+      "fixed_in": "6.0.6.1",
+      "poc_pointer": "https://github.com/rails/rails/security/advisories/GHSA-j6gc-792m-qgm2",
+      "published_at": "2023-01-17"
+    }
+  ]
+}

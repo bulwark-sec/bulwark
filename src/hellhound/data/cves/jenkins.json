@@ -1,0 +1,39 @@
+{
+  "component": "jenkins",
+  "aliases": ["jenkins"],
+  "summary": "Jenkins CI — common pentest target due to its long history of pre-auth RCE via Groovy / scripting interfaces and the script console.",
+  "cves": [
+    {
+      "id": "CVE-2024-23897",
+      "severity": "critical",
+      "summary": "Arbitrary file read via the Jenkins CLI argument parser — an unauthenticated attacker can read files on the Jenkins controller via crafted CLI arguments. With access to /secrets/master.key + initialAdminPassword + administrative users config, escalation to RCE is trivial.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "2.442",
+      "fixed_in": "2.442",
+      "poc_pointer": "https://www.jenkins.io/security/advisory/2024-01-24/",
+      "exploit_pointer": "51993",
+      "published_at": "2024-01-24"
+    },
+    {
+      "id": "CVE-2018-1000861",
+      "severity": "critical",
+      "summary": "Stapler web framework arbitrary code execution — an unauthenticated attacker could invoke arbitrary Java methods via crafted URLs, used as the entry point for many real-world Jenkins compromises.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "2.138.4",
+      "fixed_in": "2.138.4",
+      "poc_pointer": "https://www.jenkins.io/security/advisory/2018-12-05/",
+      "exploit_pointer": "46035",
+      "published_at": "2018-12-05"
+    },
+    {
+      "id": "CVE-2022-20612",
+      "severity": "high",
+      "summary": "CSRF allowed Jenkins admin operations via crafted POST forms when the victim was logged in. Mass-exploited against build infrastructure.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "2.319.2",
+      "fixed_in": "2.319.2",
+      "poc_pointer": "https://www.jenkins.io/security/advisory/2022-01-12/",
+      "published_at": "2022-01-12"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "component": "express",
+  "aliases": ["express", "expressjs", "express.js", "node-express"],
+  "summary": "Express.js — Fast, unopinionated web framework for Node.js.",
+  "cves": [
+    {
+      "id": "CVE-2024-29041",
+      "severity": "moderate",
+      "summary": "Open Redirect via unencoded URL in res.location() and res.redirect(). An attacker can craft a URL that redirects victims to an attacker-controlled site after an apparently-legitimate Express endpoint.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "4.19.2",
+      "fixed_in": "4.19.2",
+      "poc_pointer": "https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc"
+    },
+    {
+      "id": "CVE-2022-24999",
+      "severity": "high",
+      "summary": "qs (Express's query parser <= 6.5.2) prototype pollution — DoS via __proto__ in query strings. Triggered by sending a request like ?__proto__[foo]=bar.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "4.17.3",
+      "fixed_in": "4.17.3",
+      "poc_pointer": "https://github.com/expressjs/express/releases/tag/4.17.3"
+    },
+    {
+      "id": "CVE-2024-43796",
+      "severity": "moderate",
+      "summary": "XSS via response.render() when rendering user-controlled values without proper escaping. Affects Express 5.x prereleases.",
+      "affected_at_least": "5.0.0-alpha.1",
+      "affected_below": "5.0.0",
+      "fixed_in": "5.0.0",
+      "poc_pointer": "https://github.com/expressjs/express/security/advisories/GHSA-qw6h-vgh9-j6wx"
+    },
+    {
+      "id": "CVE-2024-43800",
+      "severity": "moderate",
+      "summary": "send (Express dependency) — XSS via response.redirect() when redirecting to an attacker-controlled URL containing HTML.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "4.20.0",
+      "fixed_in": "4.20.0",
+      "poc_pointer": "https://github.com/pillarjs/send/security/advisories/GHSA-m6fv-jmcg-4jfg"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "component": "struts",
+  "aliases": ["struts", "struts2", "apache-struts", "apache-struts2"],
+  "summary": "Apache Struts 2 — Java MVC framework with a long history of pre-auth RCE via OGNL injection. The 2017 Equifax breach was driven by CVE-2017-5638.",
+  "cves": [
+    {
+      "id": "CVE-2017-5638",
+      "severity": "critical",
+      "summary": "OGNL injection in the Jakarta Multipart parser via the Content-Type HTTP header. An attacker sends a malformed Content-Type containing an OGNL expression and the server evaluates it server-side, yielding unauthenticated RCE. This is the Equifax CVE.",
+      "affected_at_least": "2.3.5",
+      "affected_below": "2.3.32",
+      "fixed_in": "2.3.32",
+      "poc_pointer": "https://cwiki.apache.org/confluence/display/WW/S2-045",
+      "exploit_pointer": "41570",
+      "published_at": "2017-03-06"
+    },
+    {
+      "id": "CVE-2018-11776",
+      "severity": "critical",
+      "summary": "OGNL injection via crafted URL when alwaysSelectFullNamespace is true (default in some configs). Unauthenticated RCE.",
+      "affected_at_least": "2.3.0",
+      "affected_below": "2.3.35",
+      "fixed_in": "2.3.35",
+      "poc_pointer": "https://cwiki.apache.org/confluence/display/WW/S2-057",
+      "exploit_pointer": "45260",
+      "published_at": "2018-08-22"
+    },
+    {
+      "id": "CVE-2023-50164",
+      "severity": "critical",
+      "summary": "Path-traversal in file upload allows attackers to upload files outside the intended directory, then chain to RCE by writing a webshell inside the webapp.",
+      "affected_at_least": "2.5.0",
+      "affected_below": "2.5.33",
+      "fixed_in": "2.5.33",
+      "poc_pointer": "https://cwiki.apache.org/confluence/display/WW/S2-066",
+      "published_at": "2023-12-09"
+    },
+    {
+      "id": "CVE-2024-53677",
+      "severity": "critical",
+      "summary": "File-upload-based RCE — successor of CVE-2023-50164. An attacker manipulates the file-upload parameters to write files outside the upload dir and achieve unauthenticated RCE.",
+      "affected_at_least": "2.0.0",
+      "affected_below": "6.4.0",
+      "fixed_in": "6.4.0",
+      "poc_pointer": "https://cwiki.apache.org/confluence/display/WW/S2-067",
+      "published_at": "2024-12-11"
+    }
+  ]
+}

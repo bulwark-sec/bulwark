@@ -1,0 +1,38 @@
+{
+  "component": "docker",
+  "aliases": ["docker", "docker-ce", "docker-engine"],
+  "summary": "Docker Engine — the canonical container runtime issues bundle runc, containerd, and the dockerd daemon. The two famous CVEs are runc breakouts (CVE-2019-5736 and CVE-2024-21626).",
+  "cves": [
+    {
+      "id": "CVE-2019-5736",
+      "severity": "critical",
+      "summary": "runc container breakout — a malicious container could overwrite the runc binary on the host by exploiting how runc re-exec's itself, leading to host root.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "18.09.2",
+      "fixed_in": "18.09.2",
+      "poc_pointer": "https://seclists.org/oss-sec/2019/q1/119",
+      "exploit_pointer": "46359",
+      "published_at": "2019-02-11"
+    },
+    {
+      "id": "CVE-2024-21626",
+      "severity": "high",
+      "summary": "runc leaked file descriptor — a Dockerfile with a crafted WORKDIR (or `docker run --workdir`) could escape the container's namespace via a leftover FD to the host's /proc.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "25.0.2",
+      "fixed_in": "25.0.2",
+      "poc_pointer": "https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv",
+      "published_at": "2024-01-31"
+    },
+    {
+      "id": "CVE-2022-36109",
+      "severity": "moderate",
+      "summary": "Supplementary groups inherited from the host — a non-root user inside a container could gain access to host resources via leaked supplementary group memberships.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "20.10.18",
+      "fixed_in": "20.10.18",
+      "poc_pointer": "https://github.com/moby/moby/security/advisories/GHSA-rc4r-wh2q-q6c4",
+      "published_at": "2022-09-09"
+    }
+  ]
+}

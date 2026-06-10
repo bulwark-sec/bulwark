@@ -1,0 +1,47 @@
+{
+  "component": "django",
+  "aliases": ["django"],
+  "summary": "Django — Python web framework. Most vulns sit in the ORM (SQL injection via QuerySet.extra), the admin (open redirect / XSS), and the password-reset / file-upload paths.",
+  "cves": [
+    {
+      "id": "CVE-2022-22818",
+      "severity": "high",
+      "summary": "XSS in the {% debug %} template tag — when DEBUG=True (commonly true in misconfigured prod), error pages reflect user input without escaping.",
+      "affected_at_least": "2.2",
+      "affected_below": "4.0.2",
+      "fixed_in": "4.0.2",
+      "poc_pointer": "https://www.djangoproject.com/weblog/2022/feb/01/security-releases/",
+      "published_at": "2022-02-01"
+    },
+    {
+      "id": "CVE-2022-34265",
+      "severity": "high",
+      "summary": "Trunc() and Extract() database functions accept unsanitized kind/lookup arguments, enabling SQL injection if user input flows directly into these QuerySet methods.",
+      "affected_at_least": "2.2",
+      "affected_below": "4.0.6",
+      "fixed_in": "4.0.6",
+      "poc_pointer": "https://www.djangoproject.com/weblog/2022/jul/04/security-releases/",
+      "published_at": "2022-07-04"
+    },
+    {
+      "id": "CVE-2023-31047",
+      "severity": "high",
+      "summary": "Bypass of file-upload validation when using multiple FileField forms — the validator runs only on the first uploaded file. Attackers can sneak past extension allowlists.",
+      "affected_at_least": "3.2",
+      "affected_below": "4.2.1",
+      "fixed_in": "4.2.1",
+      "poc_pointer": "https://www.djangoproject.com/weblog/2023/may/03/security-releases/",
+      "published_at": "2023-05-03"
+    },
+    {
+      "id": "CVE-2024-39614",
+      "severity": "high",
+      "summary": "Denial of service via the get_supported_language_variant() function — attacker-controlled input triggers a slow regex evaluation.",
+      "affected_at_least": "3.2",
+      "affected_below": "4.2.14",
+      "fixed_in": "4.2.14",
+      "poc_pointer": "https://www.djangoproject.com/weblog/2024/jul/09/security-releases/",
+      "published_at": "2024-07-09"
+    }
+  ]
+}

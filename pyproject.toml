@@ -1,0 +1,100 @@
+[project]
+name = "hellhound"
+version = "0.1.0"
+description = "BULWARK — autonomous external pentest agent. Silent. Patient. Inevitable."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.40.0",
+    "click>=8.1.7",
+    "cryptography>=43.0.0",
+    "docker>=7.1.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "jinja2>=3.1.4",
+    "openai>=1.50.0",
+    "pexpect>=4.9",
+    "pydantic>=2.9.0",
+    "pyjwt[crypto]>=2.8",
+    "python-multipart>=0.0.12",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.scripts]
+bulwark = "hellhound.cli:main"
+# Back-compat alias — the build pipeline / desktop sidecar still invoke the
+# old name. The user-facing command is `bulwark`.
+hellhound = "hellhound.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "pytest-timeout>=2.3.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+    "types-PyYAML>=6.0.12",
+    "bcrypt>=5.0.0",
+    "scapy>=2.7.0",
+    "pyinstaller>=6.11.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hellhound"]
+# The React frontend is gitignored (built artifact); force-include the build
+# output so `hellhound run` can serve it from the installed wheel.
+artifacts = ["src/hellhound/web/static/**/*"]
+
+# Build hook (hatch_build.py) runs scripts/build_frontend.sh before the wheel
+# is assembled, so `uv build` always bakes in a fresh frontend.
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "hatch_build.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Vendored upstream scripts (e.g. topotam/PetitPotam) ship in the package
+# as data assets; we don't lint third-party code.
+extend-exclude = ["src/hellhound/data/scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]  # let formatter handle line length
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+# Vendored upstream scripts (e.g. topotam/PetitPotam) ship as package
+# data; they aren't part of our typed surface.
+exclude = ["src/hellhound/data/scripts/"]
+
+# Third-party packages that ship without inline type info or full PEP 561
+# stubs. We treat them as Any to keep `strict` enabled on our own code.
+[[tool.mypy.overrides]]
+module = ["docker.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pexpect.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+asyncio_mode = "auto"
+# Hard per-test timeout. The suite has threaded / WebSocket tests that can
+# deadlock on a race; without this a single hung test stalled CI for the
+# full 6h job limit. 120s is far above any real unit test (<10s).
+timeout = 120
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: requires docker / network",
+]

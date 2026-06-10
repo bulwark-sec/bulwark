@@ -1,0 +1,39 @@
+{
+  "component": "confluence",
+  "aliases": ["confluence", "atlassian-confluence"],
+  "summary": "Atlassian Confluence Server / Data Center — frequent pentest target with a long history of unauthenticated RCE via OGNL injection in URL paths.",
+  "cves": [
+    {
+      "id": "CVE-2022-26134",
+      "severity": "critical",
+      "summary": "OGNL injection in the URL path — unauthenticated attacker hits ${...} in a Confluence URL and the server evaluates the expression server-side, yielding pre-auth RCE.",
+      "affected_at_least": "1.3.0",
+      "affected_below": "7.18.1",
+      "fixed_in": "7.18.1",
+      "poc_pointer": "https://confluence.atlassian.com/doc/confluence-security-advisory-2022-06-02-1130377146.html",
+      "exploit_pointer": "50907",
+      "published_at": "2022-06-02"
+    },
+    {
+      "id": "CVE-2023-22515",
+      "severity": "critical",
+      "summary": "Broken access control — unauthenticated attacker creates an administrator account by directly hitting the /server-info.action setup endpoint, then logs in.",
+      "affected_at_least": "8.0.0",
+      "affected_below": "8.3.3",
+      "fixed_in": "8.3.3",
+      "poc_pointer": "https://confluence.atlassian.com/security/cve-2023-22515-privilege-escalation-vulnerability-in-confluence-data-center-and-server-1295682276.html",
+      "exploit_pointer": "51790",
+      "published_at": "2023-10-04"
+    },
+    {
+      "id": "CVE-2023-22518",
+      "severity": "critical",
+      "summary": "Authentication bypass + data destruction — an attacker can reset the Confluence instance to its setup state, then proceed as administrator. Active ransomware exploitation observed.",
+      "affected_at_least": "1.0.0",
+      "affected_below": "7.19.16",
+      "fixed_in": "7.19.16",
+      "poc_pointer": "https://confluence.atlassian.com/security/cve-2023-22518-improper-authorization-vulnerability-in-confluence-data-center-and-server-1311473907.html",
+      "published_at": "2023-10-31"
+    }
+  ]
+}

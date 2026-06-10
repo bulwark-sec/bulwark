@@ -1,0 +1,78 @@
+name: build-windows
+
+# Builds the native Windows desktop app: PyInstaller-freezes the FastAPI
+# backend, then bundles it with the Tauri (WebView2) shell into an NSIS
+# installer + MSI. Runs on a real Windows runner because a Windows .exe
+# can't be cross-compiled from Linux (Tauri) and PyInstaller only emits a
+# .exe when it runs on Windows. The installer is uploaded as an artifact.
+#
+# Unsigned for now → SmartScreen shows "unknown publisher" on first launch
+# (cosmetic; "More info → Run anyway"). Add Azure Trusted Signing later in
+# a `Sign` step before the upload if zero-friction distribution is needed.
+
+on:
+  workflow_dispatch: {}
+  push:
+    tags: ['win-v*']  # tag a release to build installers (manual via the Actions tab too)
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup uv (+ Python 3.12)
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Build frontend
+        working-directory: web/ui
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Python deps
+        env:
+          HATCH_BUILD_NO_HOOKS: 'true'  # frontend already built above
+        run: uv sync
+
+      - name: Freeze backend (PyInstaller)
+        env:
+          HATCH_BUILD_NO_HOOKS: 'true'
+        run: uv run pyinstaller packaging/hellhound.spec --noconfirm
+
+      - name: Place Tauri sidecar
+        shell: bash
+        run: |
+          mkdir -p src-tauri/binaries
+          cp dist/hellhound.exe "src-tauri/binaries/hellhound-x86_64-pc-windows-msvc.exe"
+
+      - name: Install Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+
+      - name: Build desktop bundles
+        working-directory: src-tauri
+        run: tauri build
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulwark-windows-installer
+          if-no-files-found: error
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi

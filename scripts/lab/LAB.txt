@@ -1,0 +1,19 @@
+LOCAL DEVELOPMENT LAB — NOT A REAL AUTHORIZATION
+
+This file exists so that scope.lab.yaml's authorization.signed_pdf path
+resolves to something. The authorization.hash in scope.lab.yaml is dummy
+zeros (sha256:00...) and HELLHOUND will accept it for local lab use.
+
+For a real engagement:
+  - Replace LAB.txt with the actual signed authorization PDF
+  - Replace the hash with `sha256sum auth.pdf | cut -d' ' -f1`
+  - Confirm the hash is logged in the audit trail at session start
+
+Lab targets:
+  127.0.0.1:3000  Juice Shop
+  127.0.0.1:8081  DVWA
+  127.0.0.1:8082  WebGoat
+
+Reset:
+  docker compose -f scripts/lab/docker-compose.vulhub.yml down -v
+  docker compose -f scripts/lab/docker-compose.vulhub.yml up -d

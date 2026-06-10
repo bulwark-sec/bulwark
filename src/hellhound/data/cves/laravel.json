@@ -1,0 +1,38 @@
+{
+  "component": "laravel",
+  "aliases": ["laravel"],
+  "summary": "Laravel — PHP web framework. Recurrent issues: debug-mode information disclosure, file-upload validation bypass, mass-assignment, ignition (debug page) RCE.",
+  "cves": [
+    {
+      "id": "CVE-2021-3129",
+      "severity": "critical",
+      "summary": "Laravel Ignition — unauthenticated RCE on debug-mode-enabled deployments via the ignition error page. An attacker triggers an exception and Ignition reflects an attacker-supplied callable (CWE-94 / phar deserialization). Wide exploitation through 2021-2022.",
+      "affected_at_least": "8.4.2",
+      "affected_below": "8.4.3",
+      "fixed_in": "8.4.3",
+      "poc_pointer": "https://github.com/facade/ignition/security/advisories/GHSA-mxxw-h3p6-9c8q",
+      "exploit_pointer": "49424",
+      "published_at": "2021-01-12"
+    },
+    {
+      "id": "CVE-2024-29291",
+      "severity": "moderate",
+      "summary": "DB query log exposure — under specific configurations the framework writes connection strings (including credentials) to default log files.",
+      "affected_at_least": "5.5.0",
+      "affected_below": "10.48.4",
+      "fixed_in": "10.48.4",
+      "poc_pointer": "https://github.com/laravel/framework/pull/50412",
+      "published_at": "2024-04-04"
+    },
+    {
+      "id": "CVE-2022-40482",
+      "severity": "moderate",
+      "summary": "Open redirect in laravel-localization middleware — an attacker-supplied locale param can redirect off-domain.",
+      "affected_at_least": "0.0.0",
+      "affected_below": "1.8.1",
+      "fixed_in": "1.8.1",
+      "poc_pointer": "https://github.com/mcamara/laravel-localization/releases/tag/1.8.1",
+      "published_at": "2022-10-21"
+    }
+  ]
+}

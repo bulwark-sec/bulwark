@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="">
+  <defs>
+    <linearGradient id="dcRed" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%"   stop-color="#0A0A0A" stop-opacity="0"/>
+      <stop offset="20%"  stop-color="#B30000" stop-opacity="0.85"/>
+      <stop offset="50%"  stop-color="#B30000" stop-opacity="1"/>
+      <stop offset="80%"  stop-color="#B30000" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dcSteel" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%"   stop-color="#0A0A0A" stop-opacity="0"/>
+      <stop offset="30%"  stop-color="#6B6E73" stop-opacity="1"/>
+      <stop offset="70%"  stop-color="#6B6E73" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Three stacked horizontal lines: thin steel · thicker red · thin steel -->
+  <line x1="80"  y1="20" x2="1120" y2="20" stroke="url(#dcSteel)" stroke-width="1"/>
+  <line x1="160" y1="40" x2="1040" y2="40" stroke="url(#dcRed)"   stroke-width="2.5"/>
+  <line x1="80"  y1="60" x2="1120" y2="60" stroke="url(#dcSteel)" stroke-width="1"/>
+
+  <!-- Center emblem — three diamonds in a row, breaking the middle red bar -->
+  <g transform="translate(600 40)">
+    <!-- Left diamond, smaller -->
+    <polygon points="-44,-9 -32,0 -44,9 -56,0" fill="#B30000"/>
+    <!-- Center diamond, larger -->
+    <polygon points="0,-14 18,0 0,14 -18,0" fill="#B30000"/>
+    <polygon points="0,-7 9,0 0,7 -9,0" fill="#0A0A0A"/>
+    <circle cx="0" cy="0" r="2.4" fill="#F5F2EC"/>
+    <!-- Right diamond, smaller -->
+    <polygon points="44,-9 56,0 44,9 32,0" fill="#B30000"/>
+  </g>
+
+  <!-- Tactical bracket marks at each end -->
+  <g stroke="#6B6E73" stroke-width="1" fill="none">
+    <path d="M 80 14 L 70 14 L 70 26 L 80 26"/>
+    <path d="M 1120 14 L 1130 14 L 1130 26 L 1120 26"/>
+    <path d="M 80 54 L 70 54 L 70 66 L 80 66"/>
+    <path d="M 1120 54 L 1130 54 L 1130 66 L 1120 66"/>
+  </g>
+</svg>

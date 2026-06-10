@@ -1,0 +1,38 @@
+{
+  "component": "kubernetes",
+  "aliases": ["kubernetes", "k8s"],
+  "summary": "Kubernetes — container orchestration. High-impact issues sit at the kube-apiserver (privilege escalation, auth bypass) and at the kubelet (info disclosure).",
+  "cves": [
+    {
+      "id": "CVE-2018-1002105",
+      "severity": "critical",
+      "summary": "Privilege escalation via the kube-apiserver proxy — an unauthenticated attacker could send requests through the API server proxy to backend kubelets, executing arbitrary actions as the API server identity. THE Kubernetes CVE.",
+      "affected_at_least": "1.0.0",
+      "affected_below": "1.10.11",
+      "fixed_in": "1.10.11",
+      "poc_pointer": "https://github.com/kubernetes/kubernetes/issues/71411",
+      "exploit_pointer": "46052",
+      "published_at": "2018-12-03"
+    },
+    {
+      "id": "CVE-2020-8554",
+      "severity": "high",
+      "summary": "LoadBalancer ExternalIP MITM — an authenticated user able to create services with ExternalIP could intercept traffic destined for cluster-internal IPs.",
+      "affected_at_least": "1.0.0",
+      "affected_below": "1.20.0",
+      "fixed_in": "1.20.0",
+      "poc_pointer": "https://github.com/kubernetes/kubernetes/issues/97076",
+      "published_at": "2020-12-07"
+    },
+    {
+      "id": "CVE-2023-5528",
+      "severity": "high",
+      "summary": "kube-apiserver privilege escalation on Windows nodes via in-tree storage plugins — a malicious Pod manifest could write to arbitrary paths on the host.",
+      "affected_at_least": "1.0.0",
+      "affected_below": "1.28.4",
+      "fixed_in": "1.28.4",
+      "poc_pointer": "https://github.com/kubernetes/kubernetes/issues/121879",
+      "published_at": "2023-11-14"
+    }
+  ]
+}

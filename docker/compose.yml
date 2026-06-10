@@ -1,0 +1,36 @@
+# HELLHOUND sandbox network topology.
+#
+# - ops-net: bridged network with internet access; egress is constrained at
+#   runtime by iptables-egress.sh (loaded via the egress-fw helper container).
+# - The hellhound Kali container is started ad-hoc by Sandbox.start() in
+#   Python, NOT by `docker compose up`. This file exists to (re)create the
+#   network and to apply the iptables ruleset.
+#
+# Usage:
+#   docker network create ops-net    # one-time
+#   docker compose -f docker/compose.yml up egress-fw   # apply iptables on host
+#
+# OPS_BRIDGE env var can override the bridge interface name if Docker assigned
+# a non-default one (find with `docker network inspect ops-net`).
+
+networks:
+  ops-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.31.42.0/24
+
+services:
+  egress-fw:
+    image: alpine:3
+    container_name: bulwark-egress-fw
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./iptables-egress.sh:/iptables-egress.sh:ro
+      - ${BULWARK_SCOPE:-./scope.yaml}:/scope.yaml:ro
+    environment:
+      - OPS_BRIDGE=${OPS_BRIDGE:-br-ops-net}
+    entrypoint: ["/bin/sh", "/iptables-egress.sh"]
+    restart: "no"

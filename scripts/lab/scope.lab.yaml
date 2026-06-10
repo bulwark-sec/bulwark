@@ -1,0 +1,25 @@
+# Local lab scope — points HELLHOUND at the Vulhub containers in
+# docker-compose.vulhub.yml. Use ONLY for local development against
+# your own machine; never copy this file as a starting point for a
+# real engagement (the authorization hash is dummy zeros).
+
+engagement:
+  client: lab-internal
+  date: 2026-05-03
+
+authorization:
+  hash: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  signed_pdf: ./LAB.txt
+
+scope:
+  domains: []
+  ips:
+    - 127.0.0.1/32
+  excluded: []
+
+egress:
+  provider: localhost
+  expected_ip: 127.0.0.1
+
+budget_usd: 5.0
+stealth_profile: normal

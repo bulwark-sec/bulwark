@@ -1,0 +1,37 @@
+# Example scope for a LOCAL, AUTHORIZED practice run against the bundled lab
+# (lab/docker-compose.yml — OWASP Juice Shop). Copy / adapt; the Setup page in
+# the app can also build this for you and compute the authorization hash from
+# the PDF you drop in.
+#
+# Only ever point BULWARK at infrastructure you are authorized to test.
+
+engagement:
+  client: "Local Lab"
+  date: 2026-06-03
+
+authorization:
+  # sha256 of your signed authorization PDF, prefixed "sha256:". The Setup page
+  # computes this automatically when you upload the PDF. Placeholder below —
+  # replace with a real hash (64 hex chars) for a CLI-driven run.
+  hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  signed_pdf: "authorization.pdf"
+
+scope:
+  # The Juice Shop lab listens on the host at 127.0.0.1:3000. NOTE: the Kali
+  # sandbox runs in its own container, so "localhost" there is the container,
+  # not your host — target the address the sandbox can actually reach (often
+  # host.docker.internal, or your host's LAN IP). Adjust ips/domains to match.
+  domains: ["localhost", "host.docker.internal"]
+  ips: ["127.0.0.1/32"]
+  excluded: []
+  vhosts: []
+
+egress:
+  # Real engagements verify the sandbox exit IP equals a declared VPN IP. For a
+  # localhost lab there is no VPN hop; leave this minimal and keep the target
+  # local. Do not reuse this block against a real external target.
+  provider: "none"
+  expected_ip: ""
+
+budget_usd: 5.0
+stealth_profile: "normal"

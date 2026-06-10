@@ -1,0 +1,48 @@
+{
+  "component": "tomcat",
+  "aliases": ["tomcat", "apache-tomcat"],
+  "summary": "Apache Tomcat — Java Servlet container. Recurrent vuln pattern: HTTP/2 parsing, JSP / class-loader exposure, Ghostcat (AJP) info disclosure.",
+  "cves": [
+    {
+      "id": "CVE-2020-1938",
+      "severity": "critical",
+      "summary": "Ghostcat — file read / RCE via the AJP connector port (8009 by default). An attacker speaks AJP directly and reads arbitrary files inside the webapp document root, or chains to RCE if the webapp accepts uploads.",
+      "affected_at_least": "7.0.0",
+      "affected_below": "9.0.31",
+      "fixed_in": "9.0.31",
+      "poc_pointer": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.31",
+      "exploit_pointer": "48143",
+      "published_at": "2020-02-24"
+    },
+    {
+      "id": "CVE-2022-25762",
+      "severity": "high",
+      "summary": "WebSocket protocol downgrade — after upgrade, Tomcat continues to write HTTP responses. Attackers can poison the WebSocket frame stream with HTTP responses targeting other connections through the same socket.",
+      "affected_at_least": "8.5.0",
+      "affected_below": "9.0.63",
+      "fixed_in": "9.0.63",
+      "poc_pointer": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.63",
+      "published_at": "2022-05-12"
+    },
+    {
+      "id": "CVE-2025-24813",
+      "severity": "critical",
+      "summary": "Partial-PUT-then-GET sequence allows attacker to write a JSP file under the webapp's work directory and trigger RCE. Pre-auth.",
+      "affected_at_least": "9.0.0.M1",
+      "affected_below": "9.0.99",
+      "fixed_in": "9.0.99",
+      "poc_pointer": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.99",
+      "published_at": "2025-03-10"
+    },
+    {
+      "id": "CVE-2024-50379",
+      "severity": "high",
+      "summary": "Case-sensitive filesystem TOCTOU race on JSP compilation: an attacker can swap a JSP between read and execute steps, gaining RCE when the worker uploads + executes.",
+      "affected_at_least": "9.0.0.M1",
+      "affected_below": "9.0.98",
+      "fixed_in": "9.0.98",
+      "poc_pointer": "https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.98",
+      "published_at": "2024-12-17"
+    }
+  ]
+}

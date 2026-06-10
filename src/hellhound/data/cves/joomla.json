@@ -1,0 +1,50 @@
+{
+  "component": "joomla",
+  "aliases": ["joomla", "joomla!"],
+  "summary": "Joomla! CMS — historically less commonly exploited than WordPress but the SQLi / auth-bypass classes are well-documented.",
+  "cves": [
+    {
+      "id": "CVE-2023-23752",
+      "severity": "high",
+      "summary": "Joomla web service endpoint /api/index.php/v1/config/application?public=true exposes the configuration object — including database creds — to unauthenticated callers.",
+      "affected_at_least": "4.0.0",
+      "affected_below": "4.2.8",
+      "fixed_in": "4.2.8",
+      "poc_pointer": "https://developer.joomla.org/security-centre/894-20230201-core-improper-access-check-in-webservice-endpoints.html",
+      "exploit_pointer": "51334",
+      "published_at": "2023-02-16"
+    },
+    {
+      "id": "CVE-2015-8562",
+      "severity": "critical",
+      "summary": "Unauthenticated RCE via PHP object injection in the X-Forwarded-For / User-Agent headers. Pre-2015 deployments were still wide open well after the fix landed.",
+      "affected_at_least": "1.5.0",
+      "affected_below": "3.4.6",
+      "fixed_in": "3.4.6",
+      "poc_pointer": "https://www.joomla.org/announcements/release-news/5641-joomla-3-4-6-released.html",
+      "exploit_pointer": "39033",
+      "published_at": "2015-12-15"
+    },
+    {
+      "id": "CVE-2017-8917",
+      "severity": "high",
+      "summary": "SQL injection in com_fields component — pre-auth, exploitable via crafted requests against /index.php?option=com_fields.",
+      "affected_at_least": "3.7.0",
+      "affected_below": "3.7.1",
+      "fixed_in": "3.7.1",
+      "poc_pointer": "https://developer.joomla.org/security-centre/692-20170501-core-sql-injection.html",
+      "exploit_pointer": "42033",
+      "published_at": "2017-05-17"
+    },
+    {
+      "id": "CVE-2024-21726",
+      "severity": "moderate",
+      "summary": "XSS in the Joomla mail editor via insufficient output escaping in mailto components.",
+      "affected_at_least": "1.6.0",
+      "affected_below": "4.4.3",
+      "fixed_in": "4.4.3",
+      "poc_pointer": "https://developer.joomla.org/security-centre/921-20240202-core-xss-in-mail-address-outputs.html",
+      "published_at": "2024-02-20"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BULWARK</title>
+    <style>
+      :root {
+        --bg: #0a0a0a;
+        --fg: #e5e5e5;
+        --muted: #6b7280;
+        --accent: #9b7be3;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      .wrap {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+      .brand {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+      }
+      .tagline {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .status {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.35;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Shown only while the Rust shell boots the backend sidecar and waits
+         for /health. The shell then navigates the window to the local
+         server (http://127.0.0.1:7331). -->
+    <div class="wrap">
+      <div class="brand">BULWARK</div>
+      <div class="tagline">autonomous external pentest agent</div>
+      <div class="status">starting engine&hellip;</div>
+    </div>
+  </body>
+</html>

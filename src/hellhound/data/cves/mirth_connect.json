@@ -1,0 +1,27 @@
+{
+  "component": "mirth connect",
+  "aliases": ["mirth connect", "mirth", "mirthconnect", "mirth-connect", "nextgen mirth connect", "mirthconnect-server"],
+  "summary": "NextGen Healthcare Mirth Connect — Java healthcare-integration engine. Pre-auth XStream Java-deserialization RCE chain: CVE-2023-37679 (original, patched 4.4.0) was an incomplete fix, bypassed by CVE-2023-43208 (patched 4.4.1). CVE-2023-43208 is in the CISA KEV catalog; a single Metasploit module covers both.",
+  "cves": [
+    {
+      "id": "CVE-2023-43208",
+      "severity": "critical",
+      "summary": "Unauthenticated remote code execution via insecure XStream XML unmarshalling. Bypasses the CVE-2023-37679 denylist using an InvokerTransformer (Apache Commons Collections) gadget chain — a single crafted HTTP POST runs OS commands as the Mirth service user, no auth required. Affects all versions before 4.4.1 (incl. 4.4.0). In CISA KEV (added 2024-05-20). CVSS 9.8.",
+      "affected_at_least": null,
+      "affected_below": "4.4.1",
+      "fixed_in": "4.4.1",
+      "poc_pointer": "https://horizon3.ai/attack-research/disclosures/writeup-for-cve-2023-43208-nextgen-mirth-connect-pre-auth-rce/",
+      "exploit_pointer": "exploit/multi/http/mirth_connect_cve_2023_43208"
+    },
+    {
+      "id": "CVE-2023-37679",
+      "severity": "critical",
+      "summary": "Original unauthenticated XStream Java-deserialization RCE (discovered by IHTeam). Patched in 4.4.0, but the fix (an XStream denylist) was incomplete and was later bypassed — see CVE-2023-43208. Same Metasploit module exploits it. CVSS 9.8.",
+      "affected_at_least": null,
+      "affected_below": "4.4.0",
+      "fixed_in": "4.4.0",
+      "poc_pointer": "https://vsociety.medium.com/rce-in-mirth-connect-pt-i-cve-2023-37679-2452b864c166",
+      "exploit_pointer": "exploit/multi/http/mirth_connect_cve_2023_43208"
+    }
+  ]
+}
