@@ -22,17 +22,17 @@ jobs:
     # a runaway instead of letting it sit for the 6h GitHub default.
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
 
       - name: Set up Node.js
         # Required by the Hatch build hook (scripts/build_frontend.sh) used
         # in the "Build wheel" step below.
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
 
